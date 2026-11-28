@@ -10,12 +10,12 @@ export type ButtonVariant =
   | "onArt"
   | "light"
   | "ghost";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "xs" | "sm" | "md" | "lg";
 /** `slant` is the parallelogram house style and the default; `square` is the opt-out. */
 export type ButtonShape = "square" | "slant";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-display font-extrabold uppercase tracking-tight transition-all duration-200 disabled:pointer-events-none disabled:opacity-45";
+  "inline-flex items-center justify-center gap-2 font-display font-semibold uppercase tracking-normal transition-all duration-200 disabled:pointer-events-none disabled:opacity-45";
 
 const variants: Record<ButtonVariant, string> = {
   // Text on a brand fill stays white in both themes.
@@ -36,6 +36,8 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
+  // Header actions: compact enough to share a phone-width bar with the logo.
+  xs: "h-8 whitespace-nowrap px-2 text-[9px] sm:px-3 sm:text-[10px] lg:h-7 lg:px-3.5",
   sm: "h-9 px-4 text-xs",
   md: "h-11 px-7 text-sm",
   lg: "h-13 px-9 text-base",

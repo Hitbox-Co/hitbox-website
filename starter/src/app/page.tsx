@@ -1,6 +1,9 @@
+import Image from "next/image";
 
-import { PlaceholderMedia } from "@/components/brand/PlaceholderMedia";
 import { AppDownload } from "@/components/sections/AppDownload";
+import { CampaignRail } from "@/components/sections/CampaignRail";
+import { CollectibleStrip } from "@/components/sections/CollectibleStrip";
+import { FeatureBanner } from "@/components/sections/FeatureBanner";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { StepPanels } from "@/components/sections/StepPanels";
@@ -10,9 +13,14 @@ import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { heroSlides } from "@/data/hero-slides";
-import { worldPosters } from "@/data/worlds";
+import { worldCards } from "@/data/worlds";
 import {
+  campaigns,
   claimSteps,
+  collectBanner,
+  collectibleCards,
+  collectibleStrip,
+  createBanner,
   hero,
   whatIsHitBox,
   whatIsHitBoxFeatures,
@@ -22,19 +30,29 @@ import {
 
 export default function HomePage() {
   return (
-    <>
-      <HeroCarousel slides={heroSlides} />
+    <div className="home-design">
+      {/* The landing design shows one featured hero, not a rotation. The other
+          slides stay in data, ready to bring back by passing all of them. */}
+      <HeroCarousel slides={heroSlides.slice(0, 1)} />
 
       <WorldRail
         title="Our worlds"
         link={{ label: "About HitBox", href: "/about" }}
-        tiles={worldPosters}
+        tiles={worldCards}
       />
 
       {/* ---------------------------------- What is HitBox — brand-blue band */}
       <Section tone="brand">
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <PlaceholderMedia label="Supporting image" ratio="video" />
+          <div className="relative aspect-video overflow-hidden rounded-card shadow-[var(--shadow-tile)]">
+            <Image
+              src={whatIsHitBox.image.src}
+              alt={whatIsHitBox.image.alt}
+              fill
+              sizes="(min-width: 1024px) 40rem, 100vw"
+              className="object-cover object-center"
+            />
+          </div>
 
           <div>
             <SectionHeading
@@ -88,10 +106,23 @@ export default function HomePage() {
         <Button href="/for-collectors" variant="onArt" className="mt-10">
           Explore For Collectors
         </Button>
+
+        <FeatureBanner banner={collectBanner} className="mt-10" />
       </Section>
 
+      {/* -------------------------------------------------------- Campaign rail */}
+      <CampaignRail label="Campaigns" cards={campaigns} />
+
+      {/* -------------------------------------------------- Collect. Trade. Own. */}
+      <CollectibleStrip
+        title={collectibleStrip.title}
+        body={collectibleStrip.body}
+        link={collectibleStrip.link}
+        cards={collectibleCards}
+      />
+
       {/* ------------------------------------------------------------- Why create */}
-      <Section bordered tone="raised">
+      <Section tone="raised">
         <SectionHeading
           eyebrow="For artists & creators"
           title="Why create with"
@@ -102,9 +133,11 @@ export default function HomePage() {
         <Button href="/for-artists" variant="brandOutline" className="mt-10">
           Explore For Artists & Creators
         </Button>
+
+        <FeatureBanner banner={createBanner} accent="slash" className="mt-10" />
       </Section>
 
       <AppDownload />
-    </>
+    </div>
   );
 }

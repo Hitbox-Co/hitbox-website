@@ -10,7 +10,7 @@ type ContainerProps = {
    * `narrow` is for long-form reading columns (legal pages, FAQ),
    * `wide` for the full-bleed header, hero and card rails.
    */
-  width?: "default" | "narrow" | "wide";
+  width?: "default" | "narrow" | "wide" | "full";
 };
 
 const widths = {
@@ -19,6 +19,8 @@ const widths = {
   // In rem (1400px at the default root) so it scales with the wide-screen
   // step-down in globals.css rather than staying stubbornly 1400px wide.
   wide: "max-w-[87.5rem]",
+  // Edge to edge with gutters only — the header bar and the hero copy.
+  full: "max-w-none",
 } as const;
 
 /** The single horizontal rhythm shared by every section. */

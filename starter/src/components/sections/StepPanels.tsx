@@ -33,7 +33,7 @@ export function StepPanels({ steps, className, defaultOpen = 0 }: StepPanelsProp
   const baseId = useId();
 
   return (
-    <div className={cn("flex flex-col gap-3 lg:h-[456px] lg:flex-row", className)}>
+    <div className={cn("flex flex-col gap-3 lg:h-[23rem] lg:flex-row", className)}>
       {steps.map((step, index) => {
         const active = index === open;
         const panelId = `${baseId}-panel-${index}`;
@@ -49,7 +49,7 @@ export function StepPanels({ steps, className, defaultOpen = 0 }: StepPanelsProp
               // Same basis for every panel; only the grow factor moves.
               "lg:basis-[142px]",
               active
-                ? "bg-ink-raised ring-brand-bright/60 lg:grow"
+                ? "bg-ink-soft ring-brand lg:grow"
                 : "bg-ink-soft ring-fg/10 hover:ring-fg/25 lg:grow-0",
             )}
           >
@@ -65,34 +65,31 @@ export function StepPanels({ steps, className, defaultOpen = 0 }: StepPanelsProp
                 "relative z-10 flex w-full cursor-pointer items-center gap-4 p-5 text-left",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-bright",
                 // Label sits bottom-left of the rail, matching the reference.
-                "lg:absolute lg:inset-0 lg:w-[142px] lg:flex-col lg:items-start lg:justify-end lg:gap-0 lg:p-0 lg:pb-6 lg:pl-6",
+                "lg:absolute lg:inset-0 lg:w-[142px] lg:flex-col lg:items-center lg:justify-end lg:gap-0 lg:p-0 lg:pb-[5.25rem]",
                 "lg:transition-opacity lg:duration-300 motion-reduce:lg:transition-none",
                 active && "lg:pointer-events-none lg:opacity-0",
               )}
             >
-              {/* Oversized hollow numeral, desktop rail only: top-weighted and
-                  pushed past the right edge so the panel clips it. Tabular
-                  figures keep every digit the same width, so 1 and 4 sit in the
-                  rail exactly where 2 and 3 do.
-
-                  It is sized and offset to stay clear of the rotated label,
-                  which occupies the left 56px of the rail. The reference lets
-                  its longest labels run straight through the numeral; our step
-                  names are longer, so that read as two texts colliding. */}
+              {/* Desktop rail: the step number pinned top-left and a plus disc
+                  at the foot, with the rotated label standing above it. */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 hidden select-none lg:block"
+                className="font-heading absolute left-4 top-6 hidden text-2xl leading-none text-brand-bright lg:block"
               >
-                <span className="text-numeral absolute -right-[35px] top-[52px] font-display text-[170px] font-extrabold leading-none tabular-nums">
-                  {index + 1}
-                </span>
+                {number}
+              </span>
+              <span
+                aria-hidden
+                className="absolute bottom-5 left-1/2 hidden size-9 -translate-x-1/2 place-items-center rounded-full bg-brand font-display text-base text-white lg:grid"
+              >
+                +
               </span>
 
               {/* The small badge is the mobile stand-in for that numeral. */}
               <span className="font-display text-sm font-extrabold text-brand-bright lg:hidden">
                 {number}
               </span>
-              <span className="relative z-10 font-display text-base font-extrabold uppercase tracking-tight text-fg lg:rotate-180 lg:text-2xl lg:tracking-normal lg:text-brand-bright lg:[writing-mode:vertical-rl]">
+              <span className="relative z-10 font-display text-base font-semibold uppercase text-fg lg:rotate-180 lg:font-heading lg:text-[1.6rem] lg:max-h-40 lg:normal-case lg:leading-[0.95] lg:[writing-mode:vertical-rl]">
                 {step.title}
               </span>
             </button>
@@ -113,14 +110,14 @@ export function StepPanels({ steps, className, defaultOpen = 0 }: StepPanelsProp
             >
               <div className="overflow-hidden lg:h-full lg:overflow-y-auto">
                 <div className="flex h-full flex-col px-5 pb-6 lg:p-8">
-                  <span className="font-display text-4xl font-extrabold text-brand-bright lg:text-5xl">
+                  <span className="font-heading text-3xl leading-none text-brand-bright lg:text-4xl">
                     {number}
                   </span>
 
-                  <h3 className="mt-3 text-xl lg:mt-4 lg:text-2xl">{step.title}</h3>
+                  <h3 className="font-heading mt-3 text-xl normal-case lg:mt-5 lg:text-[2rem]">{step.title}</h3>
 
                   {step.body ? (
-                    <p className="mt-3 max-w-md font-body text-[15px] leading-relaxed text-muted">
+                    <p className="mt-3 max-w-md font-body text-base leading-relaxed text-fg/85 lg:mt-4 lg:text-lg">
                       {step.body}
                     </p>
                   ) : null}
@@ -138,6 +135,8 @@ export function StepPanels({ steps, className, defaultOpen = 0 }: StepPanelsProp
                       ))}
                     </ul>
                   ) : null}
+
+                  <span aria-hidden className="mt-auto hidden h-[3px] w-24 bg-brand pt-0 lg:block" />
                 </div>
               </div>
             </div>

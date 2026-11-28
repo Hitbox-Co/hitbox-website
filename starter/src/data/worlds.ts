@@ -40,3 +40,51 @@ export const worldPosters: WorldTile[] = [
     },
   },
 ];
+
+/**
+ * The "Our worlds" rail on the home page. Unlike the posters above, this art
+ * is clean, so each tile carries its own overlaid category and title.
+ */
+export type WorldCard = WorldTile & {
+  category: string;
+  title: string;
+};
+
+export const worldCards: WorldCard[] = [
+  {
+    id: "power-play",
+    category: "Football",
+    title: "Power Play",
+    image: {
+      src: "/home/worlds/power-play.jpg",
+      alt: "Bix in a black and blue kit with a boot on the ball in a floodlit stadium, the scoreboard reading 1-0.",
+    },
+  },
+  {
+    id: "next-level",
+    category: "Gaming",
+    title: "Next Level",
+    image: {
+      src: "/home/worlds/next-level.jpg",
+      alt: "Bix in headphones holding a controller in a neon arcade lined with retro cabinets.",
+    },
+  },
+  {
+    id: "court-culture",
+    category: "Volleyball",
+    title: "Court Culture",
+    image: {
+      src: "/home/worlds/court-culture.jpg",
+      alt: "Bix leaping for a volleyball on a neon-lit sand court while two players look on.",
+    },
+  },
+  {
+    id: "pulse-weekender",
+    category: "Music",
+    title: "Pulse Weekender",
+    image: {
+      src: "/home/worlds/pulse-weekender.jpg",
+      alt: "Bix in headphones throwing a peace sign at the front of a cheering festival crowd under laser lights.",
+    },
+  },
+];

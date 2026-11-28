@@ -121,9 +121,11 @@ renders its drawer through `createPortal(drawer, document.body)` for exactly thi
 Lenis also disables native `scroll-behavior` via `html.lenis`, and is skipped entirely under
 `prefers-reduced-motion`.
 
-**Font weights are loaded, not synthesized.** Inter Tight ships **600–900** and Poppins
-**400–600** (`app/layout.tsx`). `font-display` with `font-medium` (500) has no real face and the
-browser substitutes. Keep display type at `font-semibold` or heavier.
+**Four faces, each with a job** (`app/layout.tsx`, tokens in `globals.css`):
+`font-heading` = Orbitron 700–900 (every h1/h2, step titles), `font-display` = Lexend Exa
+400–700 (nav, buttons, eyebrows, card titles, h3/h4), `font-body` = Lexend 300–600, and
+`font-brand` = Inter Tight 800 italic, used only by the logo wordmark. Weights are loaded, not
+synthesized: `font-extrabold`/`font-black` on `font-display` renders at the 700 face.
 
 **Tailwind v4 emits `rotate`/`scale` as standalone CSS properties**, not inside `transform`.
 When verifying in the browser, read `getComputedStyle(el).rotate`, not `.transform`.

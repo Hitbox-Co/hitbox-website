@@ -52,7 +52,7 @@ export function AppDownload() {
               ))}
             </span>
 
-            <h2 className="mt-7 text-4xl sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
+            <h2 className="mt-7 text-3xl sm:text-5xl lg:text-3xl xl:text-4xl 2xl:text-5xl">
               {appDownload.title}
               <br />
               <span className="text-brand-bright">{appDownload.highlight}</span>
@@ -123,18 +123,42 @@ export function AppDownload() {
               );
             })}
 
-            <Image
-              src={appDownload.mockup.src}
-              alt={appDownload.mockup.alt}
-              width={760}
-              height={1348}
-              sizes="(min-width: 1024px) 18rem, (min-width: 640px) 16rem, 15rem"
-              className="relative h-auto w-full [filter:drop-shadow(0_10px_14px_rgba(0,6,25,0.5))_drop-shadow(0_26px_34px_rgba(0,4,20,0.6))] lg:[filter:drop-shadow(0_16px_20px_rgba(0,6,25,0.55))_drop-shadow(0_50px_70px_rgba(0,4,20,0.7))]"
-            />
+            {/* Phone: a black bezel drawn in CSS around the screen capture.
+                The capture carries its own rounded corners and a hairline
+                outline, so it is scaled up a touch inside a clipped screen
+                to keep both out of sight. */}
+            <div className="relative rounded-[2.6rem] bg-[#0b0d14] p-[7px] ring-1 ring-white/15 [filter:drop-shadow(0_10px_14px_rgba(0,6,25,0.5))_drop-shadow(0_26px_34px_rgba(0,4,20,0.6))] lg:[filter:drop-shadow(0_16px_20px_rgba(0,6,25,0.55))_drop-shadow(0_50px_70px_rgba(0,4,20,0.7))]">
+              {/* Side buttons */}
+              <span aria-hidden className="absolute -left-[3px] top-[22%] h-10 w-[3px] rounded-l bg-[#0b0d14]" />
+              <span aria-hidden className="absolute -left-[3px] top-[32%] h-14 w-[3px] rounded-l bg-[#0b0d14]" />
+              <span aria-hidden className="absolute -right-[3px] top-[28%] h-16 w-[3px] rounded-r bg-[#0b0d14]" />
+
+              <div className="relative overflow-hidden rounded-[2.15rem] bg-scrim">
+                <Image
+                  src={appDownload.mockup.src}
+                  alt={appDownload.mockup.alt}
+                  width={appDownload.mockup.width}
+                  height={appDownload.mockup.height}
+                  sizes="(min-width: 1024px) 18rem, (min-width: 640px) 16rem, 15rem"
+                  className="h-auto w-full scale-[1.025]"
+                />
+                {/* Dynamic Island */}
+                <span aria-hidden className="absolute left-1/2 top-2 h-[1.35rem] w-[30%] -translate-x-1/2 rounded-full bg-black" />
+              </div>
+            </div>
           </div>
 
-          {/* Scan card */}
-          <div className="mx-auto w-full max-w-[17.5rem] rounded-card border border-brand-bright/35 bg-white/[0.04] p-5 backdrop-blur lg:ml-auto lg:mr-0">
+          {/* Scan card, with Bix peeking round its lower-right corner */}
+          <div className="relative mx-auto w-full max-w-[17.5rem] lg:ml-auto lg:mr-0">
+          <Image
+            src={appDownload.mascot.src}
+            alt={appDownload.mascot.alt}
+            width={928}
+            height={1152}
+            sizes="7rem"
+            className="pointer-events-none absolute -bottom-6 -right-14 z-10 hidden w-24 drop-shadow-[0_14px_20px_rgba(0,0,0,0.5)] sm:block xl:-right-16 xl:w-28"
+          />
+          <div className="rounded-card border border-brand-bright/35 bg-white/[0.04] p-5 backdrop-blur">
             <div className="flex items-start gap-3">
               <ScanIcon className="mt-0.5 size-7 shrink-0 text-brand-bright" />
               <span>
@@ -181,6 +205,7 @@ export function AppDownload() {
                 <AndroidIcon className="size-5" />
               </span>
             </div>
+          </div>
           </div>
         </div>
       </Container>

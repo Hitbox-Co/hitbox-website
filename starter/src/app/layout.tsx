@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight, Poppins } from "next/font/google";
+import { Inter_Tight, Lexend, Lexend_Exa, Orbitron } from "next/font/google";
 
 import { BootScreen } from "@/components/layout/BootScreen";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -10,17 +10,35 @@ import { site } from "@/lib/site";
 
 import "./globals.css";
 
+/** Wide geometric face for UI type: nav, buttons, eyebrows, card titles. */
+const lexendExa = Lexend_Exa({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-lexend-exa",
+  display: "swap",
+});
+
+/** Squared techno face for h1/h2 headings. */
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  variable: "--font-orbitron",
+  display: "swap",
+});
+
+/** Narrow italic face kept for the HitBox wordmark in the logo lockup. */
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
+  weight: ["800"],
+  style: ["italic"],
   variable: "--font-inter-tight",
   display: "swap",
 });
 
-const poppins = Poppins({
+const lexend = Lexend({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-lexend",
   display: "swap",
 });
 
@@ -50,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // The pre-paint script below sets data-theme, which the server does not
       // know about; without this React strips it again on hydration.
       suppressHydrationWarning
-      className={`${interTight.variable} ${poppins.variable}`}
+      className={`${lexendExa.variable} ${orbitron.variable} ${lexend.variable} ${interTight.variable}`}
     >
       <body>
         {/* Applied before paint so the first frame is already the right theme. */}

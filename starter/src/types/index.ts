@@ -56,3 +56,38 @@ export type StoreBadge = {
   /** Store name, set larger underneath. */
   label: string;
 };
+
+/** An image used on the page, with the alt text that describes it. */
+export type ImageAsset = {
+  src: string;
+  alt: string;
+};
+
+/** A wide image banner with a headline laid over its left edge. */
+export type FeatureBannerItem = {
+  title: string;
+  body: string;
+  image: ImageAsset;
+};
+
+/**
+ * A card in the home page campaign rail. Artwork that already carries its own
+ * typography is shown clean; a card without `image` is set as type instead.
+ */
+export type CampaignCard = {
+  id: string;
+  image?: ImageAsset;
+  /** Type-only cards: big headline, sub-headline, tagline and a status line. */
+  headline?: string;
+  subheadline?: string;
+  tagline?: string;
+  status?: string;
+};
+
+/** A tile in the "Collect. Trade. Own." strip. */
+export type CollectibleCard = {
+  id: string;
+  label: string;
+  caption: string;
+  image: ImageAsset;
+};

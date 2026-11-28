@@ -53,10 +53,10 @@ export function FeatureGrid({ features, columns = 4, className, tone = "theme" }
               </span>
             ) : null}
 
-            <h3 className="text-lg leading-tight">{feature.title}</h3>
+            <h3 className="text-[13px] leading-snug tracking-normal">{feature.title}</h3>
             <p
               className={cn(
-                "mt-3 font-body text-sm leading-relaxed",
+                "mt-3 font-body text-sm leading-relaxed xl:text-[15px]",
                 onBrand ? "text-white" : "text-muted",
               )}
             >

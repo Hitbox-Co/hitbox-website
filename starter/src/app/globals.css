@@ -41,8 +41,10 @@
   --color-line: rgba(255, 255, 255, 0.12);
   --color-line-strong: rgba(255, 255, 255, 0.24);
 
-  --font-display: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
-  --font-body: var(--font-poppins), Poppins, system-ui, sans-serif;
+  --font-display: var(--font-lexend-exa), "Lexend Exa", system-ui, sans-serif;
+  --font-body: var(--font-lexend), Lexend, system-ui, sans-serif;
+  --font-heading: var(--font-orbitron), Orbitron, var(--font-display);
+  --font-brand: var(--font-inter-tight), "Inter Tight", var(--font-display);
 
   --radius-card: 12px;
   --radius-tile: 8px;
@@ -154,7 +156,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
     line-height: 1.02;
     letter-spacing: -0.01em;
@@ -257,6 +259,38 @@
   @media (prefers-reduced-motion: reduce) {
     .hero-rise,
     .hero-word > span.hero-word-in {
+      animation: none;
+    }
+  }
+
+  /* Big headings use the squared Orbitron face; smaller headings stay on
+     the wide Lexend Exa UI face set on h1-h4 above. */
+  h1,
+  h2,
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 800;
+  }
+
+  /* "Collect. Trade. Own." — the collectible strip drifts left on a loop.
+     The track holds the cards twice, so -50% lands on an identical frame. */
+  @keyframes collectible-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .collectible-marquee {
+    animation: collectible-marquee 40s linear infinite;
+  }
+
+  .collectible-marquee:hover,
+  .collectible-marquee:focus-within {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collectible-marquee {
       animation: none;
     }
   }

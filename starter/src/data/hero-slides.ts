@@ -29,8 +29,8 @@ export const heroSlides: HeroSlide[] = [
     body: "HitBox brings physical collectibles to life through connected digital experiences that continue long after the moment you collect them.",
     tone: "from-brand via-navy to-scrim",
     image: {
-      src: "/hero/bix-collect-play-repeat.jpg",
-      alt: "HitBox key art: the wordmark above the line Collect. Play. Repeat., surrounded by five-star trading cards and a HitBox Collector Pack.",
+      src: "/hero/hitbox-cards-collage.png",
+      alt: "HitBox key art: the HitBox wordmark over a neon grid, with five-star holographic trading cards, a controller, a Collector Pack and skate and concert photos.",
     },
     primary: { label: "Join Waitlist", href: "/join-waitlist" },
     secondary: { label: "See How It Works", href: "/how-it-works" },

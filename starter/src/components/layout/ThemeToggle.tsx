@@ -66,12 +66,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       title={`Switch to ${next} theme`}
       className={cn(
         // Matches the nav's brand-outline buttons: 2px blue border, sharp
-        // parallelogram, same 36px height.
-        "grid h-9 w-10 shrink-0 place-items-center rounded-none border-2 border-brand text-fg transition-colors -skew-x-12 hover:bg-brand hover:text-white",
+        // parallelogram, same height.
+        "grid h-8 w-8 shrink-0 place-items-center max-[359px]:hidden sm:w-9 lg:h-7 lg:w-8 rounded-none border-2 border-brand text-fg transition-colors -skew-x-12 hover:bg-brand hover:text-white",
         className,
       )}
     >
-      <Icon className="size-4.5 skew-x-12" />
+      <Icon className="size-4 skew-x-12" />
     </button>
   );
 }

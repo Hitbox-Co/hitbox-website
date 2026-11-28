@@ -9,7 +9,13 @@ import {
   SparkIcon,
   UnlockIcon,
 } from "@/components/ui/Icons";
-import type { Feature, Step } from "@/types";
+import type {
+  CampaignCard,
+  CollectibleCard,
+  Feature,
+  FeatureBannerItem,
+  Step,
+} from "@/types";
 
 export const hero = {
   heading: "A new way to collect.",
@@ -22,6 +28,10 @@ export const hero = {
 export const whatIsHitBox = {
   heading: "What is HitBox?",
   body: "HitBox is a platform that connects physical collectibles with digital experiences. By scanning and claiming a collectible, collectors can organize their collectibles into digital collections and unlock exclusive digital experiences and rewards.",
+  image: {
+    src: "/home/what-is-hitbox.webp",
+    alt: "An anime HitBox figure in headphones and a red ZNXX tee skating a HitBox deck through a neon circuit-board room, a glowing HitBox sign behind him.",
+  },
 };
 
 export const whatIsHitBoxFeatures: (Feature & { icon: typeof CubeIcon })[] = [
@@ -104,5 +114,107 @@ export const whyCreate: (Feature & { icon: typeof CubeIcon })[] = [
     icon: ControlsIcon,
     title: "Creative control",
     body: "Artists control the experience connected to their collectibles.",
+  },
+];
+
+/* ------------------------------------------------------------------ banners */
+
+export const collectBanner: FeatureBannerItem = {
+  title: "Build digital collections",
+  body: "Organize claimed collectibles into digital collections.",
+  image: {
+    src: "/home/banners/build-digital-collections.png",
+    alt: "A stack of black and red HitBox tees bursting apart in a storm of lightning, with more tees and a HitBox jersey flying out around it.",
+  },
+};
+
+export const createBanner: FeatureBannerItem = {
+  title: "Creative control",
+  body: "Artists control the experience connected to their collectibles.",
+  image: {
+    src: "/home/banners/creative-control.png",
+    alt: "Three panels of athletes in HitBox gear: a skater in a graffiti bowl, a volleyball player mid-spike and a basketball player, with a fan of holographic player cards.",
+  },
+};
+
+/* ---------------------------------------------------------------- campaigns */
+
+export const campaigns: CampaignCard[] = [
+  {
+    id: "hit-wave",
+    headline: "Hit Wave",
+    subheadline: "Weekender",
+    tagline: "Your next music moment",
+    status: "Coming soon",
+  },
+  {
+    id: "next-level",
+    image: {
+      src: "/home/campaigns/next-level.png",
+      alt: "Next Level — a new way to play: a fan and a teal-haired HitBox figure holding fans of trading cards at a gaming event.",
+    },
+  },
+  {
+    id: "blizz-retro-pop",
+    image: {
+      src: "/home/campaigns/blizz-retro-pop.png",
+      alt: "Blizz Retro Pop — your next music moment: a red and black anime HitBox figure posing with fans in HitBox tees at a concert.",
+    },
+  },
+];
+
+/* ------------------------------------------------------ collect, trade, own */
+
+export const collectibleStrip = {
+  title: "Collect. Trade. Own.",
+  body: "Physical collectibles. Connected digital experiences.",
+  link: { label: "About HitBox", href: "/about" },
+};
+
+export const collectibleCards: CollectibleCard[] = [
+  {
+    id: "znxx-tee",
+    label: "Vinyl toy",
+    caption: "Retro collectible preview",
+    image: {
+      src: "/home/collectibles/znxx-tee.jpg",
+      alt: "Black tee printed with a red and white anime figure in headphones under the ZNXX logo.",
+    },
+  },
+  {
+    id: "chrome-city-jersey",
+    label: "Sports jersey",
+    caption: "Retro collectible preview",
+    image: {
+      src: "/home/collectibles/chrome-city-jersey.jpg",
+      alt: "Navy Chrome City 78 jersey with chrome lettering, floating against a mint backdrop.",
+    },
+  },
+  {
+    id: "cosmic-ray-robot",
+    label: "Figurine",
+    caption: "Retro collectible preview",
+    image: {
+      src: "/home/collectibles/cosmic-ray-robot.jpg",
+      alt: "Iridescent Cosmic Ray-04 retro robot figure floating against a pink backdrop.",
+    },
+  },
+  {
+    id: "znxx-cap",
+    label: "Vinyl toy",
+    caption: "Retro collectible preview",
+    image: {
+      src: "/home/collectibles/znxx-cap.jpg",
+      alt: "Black cap with red stitching, embroidered with the white ZNXX logo and an anime pin on the brim.",
+    },
+  },
+  {
+    id: "hitbox-jersey-mono",
+    label: "Sports jersey",
+    caption: "Retro collectible preview",
+    image: {
+      src: "/merch/hitbox-jersey-mono.jpg",
+      alt: "Black and white mesh jersey with the HitBox Collectibles star logo across the chest.",
+    },
   },
 ];

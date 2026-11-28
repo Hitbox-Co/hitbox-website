@@ -17,8 +17,8 @@ type LogoProps = {
 const markSize = { sm: "h-7", md: "h-9", lg: "h-24" } as const;
 const wordSize = { sm: "text-lg", md: "text-2xl", lg: "text-5xl" } as const;
 const subSize = {
-  sm: "text-[7px] tracking-[0.34em]",
-  md: "text-[8px] tracking-[0.36em]",
+  sm: "text-[7px] tracking-[0.2em]",
+  md: "text-[8px] tracking-[0.22em]",
   lg: "text-xs tracking-[0.52em]",
 } as const;
 
@@ -50,7 +50,7 @@ export function Logo({
         <span className={cn("flex flex-col", variant === "lockup" && "items-center")}>
           <span
             className={cn(
-              "font-display font-extrabold uppercase italic leading-none tracking-tight",
+              "font-brand font-extrabold uppercase italic leading-none tracking-tight",
               wordSize[size],
             )}
           >

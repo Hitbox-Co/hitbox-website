@@ -6,7 +6,6 @@ import { Fragment } from "react";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/Icons";
 import type { HeroSlide } from "@/data/hero-slides";
 import { useCarousel } from "@/hooks/useCarousel";
 import { cn } from "@/lib/utils";
@@ -22,19 +21,19 @@ const WORD_STEP = 65;
 /**
  * Full-bleed key-art hero, styled after a game publisher's front page: the
  * artwork runs edge to edge under the header, the copy sits low-left over a
- * scrim, and the paging arrows are big white discs half-hung off each edge.
+ * scrim. Paging is by the progress bars along the foot.
  *
  * Slides cross-fade, autoplay pauses on hover or keyboard focus, and the
  * progress bars double as pagination.
  */
 export function HeroCarousel({ slides }: HeroCarouselProps) {
-  const { index, goTo, next, previous, setPaused } = useCarousel({ length: slides.length });
+  const { index, goTo, setPaused } = useCarousel({ length: slides.length });
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="relative isolate flex min-h-[600px] w-full flex-col justify-end overflow-hidden sm:min-h-[92svh]"
+      className="relative isolate flex min-h-[600px] w-full flex-col justify-end overflow-hidden bg-scrim sm:min-h-[640px] lg:h-[52.4vw] lg:min-h-[560px] lg:justify-center"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -46,7 +45,9 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
           key={slide.id}
           aria-hidden={i !== index}
           className={cn(
-            "absolute inset-0 transition-opacity duration-700",
+            // From lg the art starts under the header bar, so its top edge (the
+            // HitBox wordmark on the featured slide) is never covered.
+            "absolute inset-x-0 bottom-0 top-0 transition-opacity duration-700 lg:top-12",
             i === index ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         >
@@ -57,7 +58,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               fill
               priority={i === 0}
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[72%_center] lg:object-top"
             />
           ) : (
             <>
@@ -78,9 +79,12 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
             </>
           )}
 
-          {/* Legibility scrims: up from the bottom, in from the left */}
-          <div className="absolute inset-0 bg-linear-to-t from-scrim via-scrim/60 to-scrim/15" />
-          <div className="absolute inset-0 bg-linear-to-r from-scrim/85 via-scrim/25 to-transparent" />
+          {/* Legibility scrims. On desktop only the left, under the copy, is
+              darkened and the right half of the art stays at full strength.
+              Phones stack copy over the art, so they get an even wash too. */}
+          <div className="absolute inset-0 bg-linear-to-t from-scrim/80 to-transparent to-25%" />
+          <div className="absolute inset-0 bg-linear-to-r from-scrim from-18% via-scrim/70 via-32% to-transparent to-55%" />
+          <div className="absolute inset-0 bg-scrim/50 lg:hidden" />
         </div>
       ))}
 
@@ -88,7 +92,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         Every slide shares one grid cell, so the section is always as tall as
         the tallest slide and paging never resizes the hero.
       */}
-      <Container width="wide" className="relative z-10 grid items-end pb-24 pt-40 sm:pb-28">
+      <Container width="full" className="relative z-10 grid items-end pb-24 pt-40 sm:pb-28 lg:px-[9.5vw] lg:pb-0 lg:pt-20">
         {slides.map((slide, i) => {
           const active = i === index;
           const words = slide.title.split(" ");
@@ -104,7 +108,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               aria-hidden={!active}
               inert={!active}
               className={cn(
-                "col-start-1 row-start-1 max-w-3xl self-end text-white transition-opacity",
+                "col-start-1 row-start-1 max-w-3xl self-end text-white transition-opacity lg:max-w-5xl lg:self-center",
                 // The incoming slide appears at once and lets its children
                 // animate in; only the outgoing one fades.
                 active ? "opacity-100 duration-0" : "pointer-events-none opacity-0 duration-500",
@@ -128,7 +132,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               </div>
 
               {/* Word by word, each rising from behind the line above it. */}
-              <h1 className="mt-3 text-[2.75rem] leading-[0.92] drop-shadow-[0_6px_30px_rgba(5,10,30,0.6)] sm:text-7xl lg:text-8xl">
+              <h1 className="mt-3 text-[1.9rem] leading-[0.95] drop-shadow-[0_6px_30px_rgba(5,10,30,0.6)] sm:text-6xl lg:text-[6.4rem]">
                 {words.map((word, w) => (
                   <Fragment key={`${word}-${w}`}>
                     {/* A real space, so the heading still reads as words to
@@ -152,7 +156,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
               <p
                 className={cn(
-                  "mt-5 max-w-lg font-body text-sm leading-relaxed text-white/80 sm:text-base",
+                  "mt-5 max-w-lg font-body text-sm leading-relaxed text-white/80 sm:text-base lg:mt-10 lg:max-w-xl",
                   active && "hero-rise",
                 )}
                 style={active ? { animationDelay: `${bodyDelay}ms` } : undefined}
@@ -176,16 +180,9 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         })}
       </Container>
 
-      {/* Edge arrows — white discs, half off-canvas */}
-      <EdgeArrow side="left" label="Previous slide" onClick={previous}>
-        <ChevronLeftIcon className="size-6 sm:size-7" />
-      </EdgeArrow>
-      <EdgeArrow side="right" label="Next slide" onClick={next}>
-        <ChevronRightIcon className="size-6 sm:size-7" />
-      </EdgeArrow>
-
-      {/* Pagination */}
-      <Container width="wide" className="absolute inset-x-0 bottom-7 z-10">
+      {/* Pagination — only when there is more than one slide to page to */}
+      {slides.length > 1 ? (
+      <Container width="full" className="absolute inset-x-0 bottom-7 z-10 lg:px-[9.5vw]">
         <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
           {slides.map((slide, i) => (
             <button
@@ -206,37 +203,11 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
           ))}
         </div>
       </Container>
+      ) : null}
 
-      {/* Publisher-style accent rule along the bottom edge */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 z-10 h-2.5 bg-brand" />
+      {/* Accent rule along the right of the bottom edge */}
+      <div aria-hidden className="absolute bottom-0 right-0 z-10 h-1 w-[55%] bg-brand" />
     </section>
   );
 }
 
-function EdgeArrow({
-  side,
-  label,
-  onClick,
-  children,
-}: {
-  side: "left" | "right";
-  label: string;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className={cn(
-        "absolute top-1/2 z-20 flex size-16 -translate-y-1/2 items-center rounded-full bg-white text-navy-deep shadow-[0_10px_40px_-10px_rgba(0,0,0,0.7)] transition-colors hover:bg-brand hover:text-white sm:size-24",
-        side === "left"
-          ? "left-0 -translate-x-1/2 justify-end pr-3 sm:pr-5"
-          : "right-0 translate-x-1/2 justify-start pl-3 sm:pl-5",
-      )}
-    >
-      {children}
-    </button>
-  );
-}

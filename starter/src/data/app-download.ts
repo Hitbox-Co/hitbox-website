@@ -11,8 +11,15 @@ export const appDownload = {
   highlight: "Effortlessly.",
   body: "Start your collection with HitBox. Discover, collect and own exclusive collectibles from your favorite creators, artists and brands.",
   mockup: {
-    src: "/app/hitbox-app-mockup.webp",
-    alt: "The HitBox app on a phone, showing the Discover screen with a search field, the featured Hitbox Collectible Pack and a Trending Now row of the figurine and jerseys.",
+    // A bare screen capture; AppDownload draws the phone around it.
+    src: "/app/hitbox-app-screen.png",
+    width: 317,
+    height: 692,
+    alt: "The HitBox app Discover screen: a featured Ultra Rare drop, Cosmic Voyager #001 by Studio Nova at $480, category filters and a Trending now row of figures.",
+  },
+  mascot: {
+    src: "/app/bix-gamer.png",
+    alt: "",
   },
   qr: {
     heading: "Scan to download",
