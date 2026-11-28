@@ -9,17 +9,24 @@ type LogoProps = {
   variant?: "inline" | "lockup" | "mark";
   /** Wraps the logo in a link to the homepage. */
   href?: string | null;
-  size?: "sm" | "md" | "lg";
+  /** `header` is compact on phones and steps up to `md` at lg. */
+  size?: "sm" | "md" | "lg" | "header";
   /** `onDark` pins the lockup to white, for brand surfaces. */
   tone?: "theme" | "onDark";
 };
 
-const markSize = { sm: "h-7", md: "h-9", lg: "h-24" } as const;
-const wordSize = { sm: "text-lg", md: "text-2xl", lg: "text-5xl" } as const;
+const markSize = { sm: "h-7", md: "h-9", lg: "h-24", header: "h-7 lg:h-9" } as const;
+const wordSize = {
+  sm: "text-lg",
+  md: "text-2xl",
+  lg: "text-5xl",
+  header: "text-[1.15rem] lg:text-2xl",
+} as const;
 const subSize = {
   sm: "text-[7px] tracking-[0.2em]",
   md: "text-[8px] tracking-[0.22em]",
   lg: "text-xs tracking-[0.52em]",
+  header: "text-[6.5px] tracking-[0.18em] lg:text-[8px] lg:tracking-[0.22em]",
 } as const;
 
 /**
@@ -40,7 +47,7 @@ export function Logo({
     <span
       className={cn(
         onDark ? "inline-flex text-white" : "inline-flex text-fg",
-        variant === "lockup" ? "flex-col items-center gap-3" : "flex-row items-center gap-2.5",
+        variant === "lockup" ? "flex-col items-center gap-3" : "flex-row items-center gap-2 lg:gap-2.5",
         className,
       )}
     >

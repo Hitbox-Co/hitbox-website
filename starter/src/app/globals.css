@@ -295,6 +295,121 @@
     }
   }
 
+  /* Liquid glass — the mobile bottom tab bar, after Apple's iOS material.
+     A thin, bright, heavily blurred and saturated pane: the page shows through
+     with its colour boosted, a specular rim catches light along the top edge,
+     and a soft sheen runs across the upper half. The bar only exists below
+     lg, so none of this reaches desktop. Pseudo-elements carry the sheen so
+     the raised Join disc can still overflow the pane. */
+  .liquid-glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.06) 55%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+    backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 24px rgba(255, 255, 255, 0.07),
+      0 18px 40px -14px rgba(0, 8, 30, 0.55);
+  }
+
+  /* Specular sheen across the upper half of the pane */
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 18% -10%, rgba(255, 255, 255, 0.32), transparent 55%),
+      radial-gradient(90% 70% at 88% 120%, rgba(120, 170, 255, 0.18), transparent 60%);
+  }
+
+  /* Daylight: a touch more frost so dark labels stay legible over bright art */
+  [data-theme="light"] .liquid-glass {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.42) 60%,
+      rgba(255, 255, 255, 0.52) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(9, 16, 40, 0.06),
+      inset 0 0 24px rgba(255, 255, 255, 0.35),
+      0 18px 40px -16px rgba(0, 20, 60, 0.35);
+  }
+
+  /* Dark: tint the pane toward the brand navy so white labels hold up */
+  [data-theme="dark"] .liquid-glass {
+    background: linear-gradient(
+      180deg,
+      rgba(40, 52, 110, 0.42) 0%,
+      rgba(13, 17, 38, 0.38) 60%,
+      rgba(20, 28, 70, 0.46) 100%
+    );
+  }
+
+  /* Without backdrop-filter the pane would be see-through: fall back to an
+     opaque surface instead of unreadable labels over busy art. */
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .liquid-glass {
+      background: var(--color-ink-soft);
+    }
+  }
+
+  /* The lens behind the current tab: a smaller bead of glass inside the pane */
+  .liquid-glass-lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+      0 4px 12px -4px rgba(0, 40, 140, 0.35);
+  }
+
+  [data-theme="light"] .liquid-glass-lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(225, 234, 255, 0.7));
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 1px rgba(0, 71, 219, 0.08),
+      0 4px 12px -4px rgba(0, 40, 140, 0.25);
+  }
+
+  /* The raised Join action: a glossy brand droplet with a glass rim */
+  .liquid-glass-drop {
+    background:
+      radial-gradient(70% 55% at 35% 22%, rgba(255, 255, 255, 0.55), transparent 60%),
+      linear-gradient(180deg, var(--color-brand-bright), var(--color-brand));
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      inset 0 -3px 6px rgba(0, 20, 90, 0.35),
+      0 0 0 4px rgba(255, 255, 255, 0.22),
+      0 12px 26px -8px rgba(0, 87, 255, 0.8);
+  }
+
+  /* Room under the page for the fixed bottom tab bar (phones and tablets).
+     Bar height ~4.4rem plus its gap, plus the iOS home-indicator inset. */
+  @media (max-width: 1023.98px) {
+    body {
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* The boot splash has already played this session (flag set by the
+     pre-paint script), so never paint the server-rendered curtain. */
+  html[data-booted] #boot-screen {
+    display: none;
+  }
+
   /* Hollow display type — the oversized outlined section titles */
   .text-outline {
     color: transparent;

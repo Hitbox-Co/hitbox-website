@@ -81,7 +81,7 @@ export const previewCollectibles: CollectiblePlaceholder[] = [
     id: "azure-jersey",
     name: "Azure Jersey",
     image: {
-      src: "/collection/jersey-azure.png",
+      src: "/collection/jersey-azure.webp",
       alt: "HitBox Collectibles jersey in blue and white, lit against a blue backdrop.",
     },
     collection: "Limited edition collection",

@@ -10,7 +10,7 @@ export const artistMerch: WorldTile[] = [
   {
     id: "hitbox-jersey-violet",
     image: {
-      src: "/merch/hitbox-jersey-violet.png",
+      src: "/merch/hitbox-jersey-violet.webp",
       alt: "HitBox Collectibles jersey in violet, black and white, laid flat.",
     },
   },

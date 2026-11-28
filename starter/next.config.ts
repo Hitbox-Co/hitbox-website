@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
   images: {
     // All art is local to /public; these just let Next serve it smaller.
     formats: ["image/avif", "image/webp"],
+    // Keep optimized variants for a month instead of the 60s default, so an
+    // image is re-encoded per deploy rather than every minute.
+    minimumCacheTTL: 2678400,
   },
 
   async headers() {

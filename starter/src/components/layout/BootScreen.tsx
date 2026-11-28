@@ -10,6 +10,11 @@ import { cn } from "@/lib/utils";
 const MIN_VISIBLE_MS = 900;
 /** Safety net: never hold the site back longer than this, whatever happens. */
 const MAX_VISIBLE_MS = 4000;
+/** Session flag: once the splash has played, later loads skip it. The
+ *  pre-paint script in app/layout.tsx reads the same key and sets
+ *  html[data-booted], which hides the server-rendered curtain before paint. */
+const BOOTED_KEY = "hitbox:booted";
+
 /** Length of the curtain wipe. Must match the duration class below. */
 const WIPE_MS = 700;
 
@@ -22,7 +27,8 @@ type Phase = "loading" | "leaving" | "done";
  *
  * It is server-rendered so it covers the page from the very first paint — no
  * flash of half-built content — and it removes itself from the DOM when done.
- * Reduced-motion visitors skip the whole thing.
+ * Reduced-motion visitors skip the whole thing, and it plays once per
+ * browser session rather than on every full page load.
  */
 export function BootScreen() {
   const [phase, setPhase] = useState<Phase>("loading");
@@ -32,7 +38,12 @@ export function BootScreen() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    let booted = false;
+    try {
+      booted = window.sessionStorage.getItem(BOOTED_KEY) === "1";
+    } catch {}
+
+    if (reduced || booted) {
       setPhase("done");
       return;
     }
@@ -45,6 +56,9 @@ export function BootScreen() {
     const finish = () => {
       if (settled) return;
       settled = true;
+      try {
+        window.sessionStorage.setItem(BOOTED_KEY, "1");
+      } catch {}
       setProgress(100);
       timers.push(setTimeout(() => setPhase("leaving"), 180));
       timers.push(setTimeout(() => setPhase("done"), 180 + WIPE_MS));

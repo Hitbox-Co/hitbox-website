@@ -18,7 +18,7 @@ export const appDownload = {
     alt: "The HitBox app Discover screen: a featured Ultra Rare drop, Cosmic Voyager #001 by Studio Nova at $480, category filters and a Trending now row of figures.",
   },
   mascot: {
-    src: "/app/bix-gamer.png",
+    src: "/app/bix-gamer.webp",
     alt: "",
   },
   qr: {

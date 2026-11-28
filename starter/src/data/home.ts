@@ -123,7 +123,7 @@ export const collectBanner: FeatureBannerItem = {
   title: "Build digital collections",
   body: "Organize claimed collectibles into digital collections.",
   image: {
-    src: "/home/banners/build-digital-collections.png",
+    src: "/home/banners/build-digital-collections.webp",
     alt: "A stack of black and red HitBox tees bursting apart in a storm of lightning, with more tees and a HitBox jersey flying out around it.",
   },
 };
@@ -132,7 +132,7 @@ export const createBanner: FeatureBannerItem = {
   title: "Creative control",
   body: "Artists control the experience connected to their collectibles.",
   image: {
-    src: "/home/banners/creative-control.png",
+    src: "/home/banners/creative-control.webp",
     alt: "Three panels of athletes in HitBox gear: a skater in a graffiti bowl, a volleyball player mid-spike and a basketball player, with a fan of holographic player cards.",
   },
 };
@@ -150,14 +150,14 @@ export const campaigns: CampaignCard[] = [
   {
     id: "next-level",
     image: {
-      src: "/home/campaigns/next-level.png",
+      src: "/home/campaigns/next-level.webp",
       alt: "Next Level — a new way to play: a fan and a teal-haired HitBox figure holding fans of trading cards at a gaming event.",
     },
   },
   {
     id: "blizz-retro-pop",
     image: {
-      src: "/home/campaigns/blizz-retro-pop.png",
+      src: "/home/campaigns/blizz-retro-pop.webp",
       alt: "Blizz Retro Pop — your next music moment: a red and black anime HitBox figure posing with fans in HitBox tees at a concert.",
     },
   },

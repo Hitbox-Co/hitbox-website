@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Lexend, Lexend_Exa, Orbitron } from "next/font/google";
 
 import { BootScreen } from "@/components/layout/BootScreen";
+import { BottomTabBar } from "@/components/layout/BottomTabBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AttributionCapture } from "@/components/layout/AttributionCapture";
@@ -13,7 +14,7 @@ import "./globals.css";
 /** Wide geometric face for UI type: nav, buttons, eyebrows, card titles. */
 const lexendExa = Lexend_Exa({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-lexend-exa",
   display: "swap",
 });
@@ -21,7 +22,7 @@ const lexendExa = Lexend_Exa({
 /** Squared techno face for h1/h2 headings. */
 const orbitron = Orbitron({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  weight: ["700", "800"],
   variable: "--font-orbitron",
   display: "swap",
 });
@@ -37,10 +38,17 @@ const interTight = Inter_Tight({
 
 const lexend = Lexend({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "600"],
   variable: "--font-lexend",
   display: "swap",
 });
+
+/** `cover` lets the bottom tab bar sit in the home-indicator area on iOS and
+ *  pad itself with env(safe-area-inset-bottom). */
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#0d1126",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -75,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var s=localStorage.getItem('hitbox:theme');var t=s===\"light\"||s===\"dark\"?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}})()",
+              "(function(){try{var s=localStorage.getItem('hitbox:theme');var t=s===\"light\"||s===\"dark\"?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;if(sessionStorage.getItem('hitbox:booted'))document.documentElement.dataset.booted='1'}catch(e){}})()",
           }}
         />
 
@@ -94,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <BottomTabBar />
       </body>
     </html>
   );

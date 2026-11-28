@@ -65,13 +65,14 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
       className={cn(
-        // Matches the nav's brand-outline buttons: 2px blue border, sharp
-        // parallelogram, same height.
-        "grid h-8 w-8 shrink-0 place-items-center max-[359px]:hidden sm:w-9 lg:h-7 lg:w-8 rounded-none border-2 border-brand text-fg transition-colors -skew-x-12 hover:bg-brand hover:text-white",
+        // Phones: a round icon button, app-style. Desktop: matches the nav's
+        // brand-outline buttons — 2px blue border, sharp parallelogram.
+        "grid size-9 shrink-0 place-items-center rounded-full border border-line-strong bg-fg/5 text-fg transition-colors hover:bg-brand hover:text-white",
+        "lg:h-7 lg:w-8 lg:-skew-x-12 lg:rounded-none lg:border-2 lg:border-brand lg:bg-transparent",
         className,
       )}
     >
-      <Icon className="size-4 skew-x-12" />
+      <Icon className="size-4 lg:skew-x-12" />
     </button>
   );
 }

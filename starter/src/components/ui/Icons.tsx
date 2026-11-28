@@ -242,3 +242,22 @@ export function PlayIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** House — the home tab. */
+export function HomeIcon(props: IconProps) {
+  return (
+    <svg {...defaults} {...props}>
+      <path d="M3.5 10.5L12 3.5l8.5 7" />
+      <path d="M5.5 9v10.5h4.75v-5.5h3.5v5.5h4.75V9" />
+    </svg>
+  );
+}
+
+/** Plus — the raised join action in the bottom tab bar. */
+export function PlusIcon(props: IconProps) {
+  return (
+    <svg {...defaults} {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}

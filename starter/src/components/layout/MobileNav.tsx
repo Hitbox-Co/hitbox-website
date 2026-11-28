@@ -7,21 +7,36 @@ import { createPortal } from "react-dom";
 
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
-import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { CloseIcon } from "@/components/ui/Icons";
 import { headerActions, primaryNav } from "@/data/navigation";
 import { site } from "@/lib/site";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { cn } from "@/lib/utils";
 
+/** Fired to open the menu — the trigger lives in the bottom tab bar. */
+const OPEN_MENU_EVENT = "hitbox:open-menu";
+/** Fired with the open state (`detail: boolean`) whenever it changes. */
+export const MENU_STATE_EVENT = "hitbox:menu-state";
+
+/** Opens the full-screen menu from anywhere on the page. */
+export function openMobileMenu() {
+  window.dispatchEvent(new Event(OPEN_MENU_EVENT));
+}
+
 /** Matches the `lg:hidden` on the drawer — above this the overlay is gone. */
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
-/** Full-screen navigation overlay for tablet and phone widths. */
+/**
+ * Full-screen navigation overlay for tablet and phone widths. It renders no
+ * trigger of its own: the Menu tab in `BottomTabBar` opens it through
+ * `openMobileMenu()`, and it reports its state back on `MENU_STATE_EVENT`.
+ */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  const openButton = useRef<HTMLButtonElement>(null);
+  /** Whatever had focus when the menu opened, so close can hand it back. */
+  const returnFocus = useRef<HTMLElement | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
   useLockBodyScroll(open);
@@ -30,6 +45,21 @@ export function MobileNav() {
   useEffect(() => setMounted(true), []);
 
   const close = useCallback(() => setOpen(false), []);
+
+  // Open on request from the tab bar.
+  useEffect(() => {
+    const onOpen = () => {
+      returnFocus.current = document.activeElement as HTMLElement | null;
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_MENU_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_MENU_EVENT, onOpen);
+  }, []);
+
+  // Tell the tab bar, so its Menu tab can show the open state.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(MENU_STATE_EVENT, { detail: open }));
+  }, [open]);
 
   // Close whenever navigation actually happens.
   useEffect(() => setOpen(false), [pathname]);
@@ -66,7 +96,7 @@ export function MobileNav() {
   // keyboard users are never left on a control hidden behind the overlay.
   useEffect(() => {
     if (open) closeButton.current?.focus();
-    else if (document.activeElement === document.body) openButton.current?.focus();
+    else if (document.activeElement === document.body) returnFocus.current?.focus();
   }, [open]);
 
   const drawer = (
@@ -164,17 +194,6 @@ export function MobileNav() {
 
   return (
     <>
-      <button
-        ref={openButton}
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open menu"
-        aria-expanded={open}
-        className="grid size-10 place-items-center rounded-[4px] text-fg transition-colors hover:bg-fg/10 lg:hidden"
-      >
-        <MenuIcon className="size-6" />
-      </button>
-
       {/* Rendered into <body>, not here. The header switches on backdrop-blur
           once the page scrolls, and a backdrop filter makes that element the
           containing block for fixed descendants — which collapsed this overlay

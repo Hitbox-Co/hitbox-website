@@ -29,7 +29,7 @@ export const heroSlides: HeroSlide[] = [
     body: "HitBox brings physical collectibles to life through connected digital experiences that continue long after the moment you collect them.",
     tone: "from-brand via-navy to-scrim",
     image: {
-      src: "/hero/hitbox-cards-collage.png",
+      src: "/hero/hitbox-cards-collage.webp",
       alt: "HitBox key art: the HitBox wordmark over a neon grid, with five-star holographic trading cards, a controller, a Collector Pack and skate and concert photos.",
     },
     primary: { label: "Join Waitlist", href: "/join-waitlist" },
