@@ -51,7 +51,7 @@ export function SiteHeader() {
             would shrink this bar while its pixel-sized content stayed put. */}
         <div
           className={cn(
-            "pointer-events-auto mx-auto flex max-w-[1400px] h-14 items-center justify-between gap-3 rounded-[28px_17px_30px_22px] bg-white pl-4 pr-2 transition-shadow duration-300 lg:h-[4rem] lg:rounded-[36px_22px_39px_28px] lg:gap-2 lg:pl-5 lg:pr-2.5 xl:gap-4 xl:pl-6",
+            "pointer-events-auto mx-auto flex max-w-[1331px] h-14 items-center justify-between gap-3 rounded-[28px_17px_30px_22px] bg-white pl-4 pr-2 transition-shadow duration-300 lg:h-[59px] lg:rounded-[32px_20px_35px_25px] lg:gap-2 lg:pl-5 lg:pr-2 xl:gap-4 xl:pl-6",
             scrolled
               ? "shadow-[0_14px_40px_-12px_rgba(3,10,40,0.55)]"
               : "shadow-[0_8px_28px_-14px_rgba(3,10,40,0.45)]",
@@ -62,13 +62,13 @@ export function SiteHeader() {
           <MobileNav />
           <Logo size="header" tone="onLight" className="shrink-0" />
 
-          <div className="hidden flex-1 justify-center lg:flex">
+          <div className="hidden flex-1 justify-start lg:flex lg:pl-4 xl:pl-[5.5rem]">
             <MainNav />
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            {/* Dropped at lg, where the pill is tightest; back from xl up. */}
-            <span className="lg:hidden xl:inline-flex">
+            {/* Mobile only: the desktop bar has no theme toggle. */}
+            <span className="lg:hidden">
               <ThemeToggle tone="onLight" />
             </span>
 
