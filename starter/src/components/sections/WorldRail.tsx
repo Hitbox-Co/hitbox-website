@@ -1,128 +1,95 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 
-import { LogoMark } from "@/components/brand/LogoMark";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import {
-  ArrowDownRightIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-} from "@/components/ui/Icons";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import type { WorldCard } from "@/data/worlds";
-import { useScrollRail } from "@/hooks/useScrollRail";
 import { cn } from "@/lib/utils";
 
 type WorldRailProps = {
   title: string;
-  /** Overline link set beside the heading, e.g. "About HitBox". */
+  /** Highlighted trailing word, rendered in brand blue. */
+  highlight?: string;
+  body?: string;
+  /** Primary action under the frame, e.g. "About HitBox". */
   link: { label: string; href: string };
+  secondaryLink?: { label: string; href: string };
   tiles: WorldCard[];
   className?: string;
 };
 
 /**
- * Publisher-style world rail: a deep navy band carrying the heading, then a
- * full-bleed track of portrait key art. Four tiles fill the width on desktop;
- * smaller screens scroll. Each tile carries the HitBox mark, its category and
- * title up top and a running "01 / 04" counter at the foot.
- *
- * The paging discs sit on top of the artwork and stay visible, fading out
- * rather than disappearing when a direction runs out.
+ * "Worlds" band on the fixed pale surface: a heading, then a brand-blue frame
+ * holding portrait key art. Five tiles share the frame from `lg` up; on tablets
+ * and phones the track becomes a swipeable, snapping row where the next tile
+ * always peeks in so it reads as scrollable. Each tile carries a category chip
+ * up top and its title over a scrim at the foot.
  */
-export function WorldRail({ title, link, tiles, className }: WorldRailProps) {
-  const { ref, scrollBy, canScrollLeft, canScrollRight } = useScrollRail<HTMLDivElement>();
-  const total = String(tiles.length).padStart(2, "0");
-
+export function WorldRail({ title, highlight, body, link, secondaryLink, tiles, className }: WorldRailProps) {
   return (
-    <section className={cn("relative isolate bg-navy-deep text-white", className)}>
-      {/* Heading band */}
-      <div className="relative overflow-hidden bg-linear-to-r from-[#000f33] via-navy-deep to-navy">
-        <Container
-          width="default"
-          className="flex min-h-56 flex-col items-start justify-end gap-4 pb-12 pt-24 sm:min-h-72 sm:flex-row sm:items-end sm:justify-start sm:gap-10 lg:min-h-[21rem]"
-        >
-          <h2 className="text-4xl uppercase leading-none sm:text-5xl">{title}</h2>
+    <section className={cn("bg-white py-14 text-[#0a1230] sm:py-20 lg:py-24", className)}>
+      <Container width="default">
+        <h2 className="text-4xl uppercase leading-none sm:text-5xl">
+          {title}
+          {highlight ? <span className="text-brand"> {highlight}</span> : null}
+        </h2>
+        {body ? (
+          <p className="mt-4 max-w-md font-body text-sm leading-relaxed text-[#4c5470] sm:text-base">
+            {body}
+          </p>
+        ) : null}
+      </Container>
 
-          <Link
-            href={link.href}
-            className="group mb-1 inline-flex shrink-0 items-center gap-2 border-b-2 border-white/70 pb-1.5 font-display text-xs font-extrabold uppercase tracking-[0.2em] text-white transition-colors hover:border-brand-bright hover:text-brand-bright"
+      {/* Frame. Bleeds to the screen edge on phones, rounded inside the grid from sm. */}
+      <Container width="wide" className="mt-8 px-0 sm:mt-10 sm:px-8">
+        <div className="bg-brand p-2.5 shadow-[0_30px_60px_-30px_rgba(0,87,255,0.6)] sm:rounded-[1.75rem] sm:p-3.5">
+          <ul
+            className="scroll-rail flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-pl-0 sm:gap-3.5"
+            aria-label={title}
           >
-            {link.label}
-            <ArrowDownRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-          </Link>
-        </Container>
-      </div>
+            {tiles.map((tile, i) => (
+              <li
+                key={tile.id}
+                className="group/tile relative aspect-[3/4.3] w-[68vw] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#05081c] sm:w-[36vw] lg:w-auto lg:min-w-0 lg:flex-1"
+              >
+                <Image
+                  src={tile.image.src}
+                  alt={tile.image.alt}
+                  fill
+                  sizes="(min-width: 1400px) 17rem, (min-width: 1024px) 18vw, (min-width: 640px) 36vw, 68vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover/tile:scale-[1.05]"
+                />
+                <div className="absolute inset-0 bg-linear-to-b from-[#05081c]/55 via-transparent to-[#05081c]/80" />
 
-      {/* Full-bleed tile track */}
-      <div className="relative">
-        <div
-          ref={ref}
-          className="scroll-rail flex snap-x snap-mandatory gap-3 overflow-x-auto"
-        >
-          {tiles.map((tile, i) => (
-            <figure
-              key={tile.id}
-              className="group/tile relative m-0 aspect-[463/650] w-[78vw] shrink-0 snap-start overflow-hidden sm:w-[44vw] lg:w-[calc((100%-2.25rem)/4)]"
-            >
-              <Image
-                src={tile.image.src}
-                alt={tile.image.alt}
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 44vw, 78vw"
-                className="object-cover object-center transition-transform duration-500 group-hover/tile:scale-[1.04]"
-              />
+                <span className="absolute left-3 top-3 inline-flex -skew-x-12 bg-white px-2.5 py-1 font-display text-[10px] font-extrabold uppercase leading-none tracking-[0.1em] text-[#0a1230]">
+                  <span className="skew-x-12">{tile.category}</span>
+                </span>
 
-              {/* Scrims keep the overlaid type readable on bright art */}
-              <div className="absolute inset-0 bg-linear-to-b from-scrim/70 via-transparent to-scrim/60" />
-
-              <figcaption className="absolute inset-0 flex flex-col justify-between p-5">
-                <div>
-                  <span className="flex items-center gap-2">
-                    <LogoMark tone="onDark" className="h-7 w-auto" />
-                    <span className="leading-none">
-                      <span className="block font-display text-base font-extrabold">HitBox</span>
-                      <span className="block font-display text-[8px] font-semibold uppercase tracking-[0.2em] text-white/70">
-                        Collectibles
-                      </span>
-                    </span>
-                  </span>
-
-                  <span className="mt-8 block font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">
-                    {tile.category}
-                  </span>
-                  <span className="font-heading mt-2 block text-3xl uppercase leading-[1.05] xl:text-4xl">
+                <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 text-white">
+                  <span className="font-heading text-lg uppercase leading-[1.05] sm:text-xl">
                     {tile.title}
                   </span>
-                </div>
-
-                <span className="font-heading block w-fit border-t-2 border-white/80 pt-2 text-xs tracking-[0.12em]">
-                  {String(i + 1).padStart(2, "0")} / {total}
+                  <span className="font-display text-[10px] font-semibold tracking-[0.14em] text-white/80">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </span>
-              </figcaption>
-            </figure>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
+      </Container>
 
-        {/* Paging discs, laid over the artwork */}
-        <RailDisc
-          side="left"
-          label={`Scroll ${title} backwards`}
-          faded={!canScrollLeft}
-          onClick={() => scrollBy("left")}
-        >
-          <ChevronLeftIcon className="size-5" />
-        </RailDisc>
-        <RailDisc
-          side="right"
-          label={`Scroll ${title} forwards`}
-          faded={!canScrollRight}
-          onClick={() => scrollBy("right")}
-        >
-          <ChevronRightIcon className="size-5" />
-        </RailDisc>
-      </div>
+      <Container width="default" className="mt-8 flex flex-wrap gap-4">
+        <Button href={link.href}>{link.label}</Button>
+        {secondaryLink ? (
+          <Button href={secondaryLink.href} variant="darkOutline" className="group">
+            {secondaryLink.label}
+            <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+          </Button>
+        ) : null}
+      </Container>
     </section>
   );
 }

@@ -9,6 +9,8 @@ export type ButtonVariant =
   | "brandOutline"
   | "onArt"
   | "light"
+  | "dark"
+  | "darkOutline"
   | "ghost";
 export type ButtonSize = "xs" | "sm" | "md" | "lg";
 /** `slant` is the parallelogram house style and the default; `square` is the opt-out. */
@@ -32,6 +34,10 @@ const variants: Record<ButtonVariant, string> = {
   onArt:
     "border-2 border-white/70 text-white hover:border-white hover:bg-white hover:text-navy-deep active:translate-y-px",
   light: "bg-white text-navy-deep hover:bg-brand-pale active:translate-y-px",
+  // Solid navy and navy outline, for buttons on the fixed pale band.
+  dark: "bg-[#0a1230] text-white hover:bg-brand active:translate-y-px",
+  darkOutline:
+    "border-2 border-[#0a1230]/70 text-[#0a1230] hover:bg-[#0a1230] hover:text-white active:translate-y-px",
   ghost: "text-fg/80 hover:text-fg",
 };
 

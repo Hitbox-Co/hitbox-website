@@ -87,4 +87,13 @@ export const worldCards: WorldCard[] = [
       alt: "Bix in headphones throwing a peace sign at the front of a cheering festival crowd under laser lights.",
     },
   },
+  {
+    id: "dual-sides",
+    category: "Culture",
+    title: "Dual Sides",
+    image: {
+      src: "/worlds/bix-dual-sides.jpg",
+      alt: "Two suited Bix figures against a split red and black backdrop.",
+    },
+  },
 ];

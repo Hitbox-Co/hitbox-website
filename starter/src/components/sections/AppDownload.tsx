@@ -35,7 +35,7 @@ const floaters = [
  */
 export function AppDownload() {
   return (
-    <section className="relative isolate overflow-hidden bg-scrim py-16 text-white sm:py-24">
+    <section className="relative isolate overflow-hidden bg-brand-flat py-16 text-white sm:py-24">
       <Container width="wide">
         {/* Stacked, the rows need more air than the columns do: the device's
             drop-shadow reaches ~120px past its own box and would otherwise
@@ -46,7 +46,7 @@ export function AppDownload() {
             <span className="inline-flex items-center gap-3 rounded-full border border-white/25 px-5 py-2 font-display text-[11px] font-extrabold uppercase tracking-[0.22em] text-white/90">
               {appDownload.pill.map((word, i) => (
                 <span key={word} className="flex items-center gap-3">
-                  {i > 0 ? <span className="size-1 rounded-full bg-brand-bright" /> : null}
+                  {i > 0 ? <span className="size-1 rounded-full bg-white" /> : null}
                   {word}
                 </span>
               ))}
@@ -55,10 +55,10 @@ export function AppDownload() {
             <h2 className="mt-7 text-3xl sm:text-5xl lg:text-3xl xl:text-4xl 2xl:text-5xl">
               {appDownload.title}
               <br />
-              <span className="text-brand-bright">{appDownload.highlight}</span>
+              <span className="text-navy-deep">{appDownload.highlight}</span>
             </h2>
 
-            <p className="mx-auto mt-6 max-w-md font-body text-sm leading-relaxed text-white/75 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-6 max-w-md font-body text-sm leading-relaxed text-white/85 sm:text-base lg:mx-0">
               {appDownload.body}
             </p>
 
@@ -88,7 +88,7 @@ export function AppDownload() {
           </div>
 
           {/* Device, with poster art drifting behind it */}
-          <div className="relative mx-auto w-60 shrink-0 sm:w-64 lg:w-72">
+          <div className="relative mx-auto w-60 shrink-0 sm:w-64 lg:order-3 lg:w-72">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[85%] -translate-y-1/2 rounded-[50%] opacity-80 blur-3xl"
@@ -149,7 +149,8 @@ export function AppDownload() {
           </div>
 
           {/* Scan card, with Bix peeking round its lower-right corner */}
-          <div className="relative mx-auto w-full max-w-[17.5rem] lg:ml-auto lg:mr-0">
+          {/* A QR code is for scanning from another screen, so phones skip it. */}
+          <div className="relative mx-auto hidden w-full max-w-[17.5rem] lg:order-2 lg:mx-auto lg:block">
           <Image
             src={appDownload.mascot.src}
             alt={appDownload.mascot.alt}
@@ -158,9 +159,9 @@ export function AppDownload() {
             sizes="7rem"
             className="pointer-events-none absolute -bottom-6 -right-14 z-10 hidden w-24 drop-shadow-[0_14px_20px_rgba(0,0,0,0.5)] sm:block xl:-right-16 xl:w-28"
           />
-          <div className="rounded-card border border-brand-bright/35 bg-white/[0.04] p-5 backdrop-blur">
+          <div className="rounded-card border border-white/30 bg-white/10 p-5 backdrop-blur">
             <div className="flex items-start gap-3">
-              <ScanIcon className="mt-0.5 size-7 shrink-0 text-brand-bright" />
+              <ScanIcon className="mt-0.5 size-7 shrink-0 text-white" />
               <span>
                 <span className="block font-display text-sm font-extrabold uppercase tracking-[0.12em] text-white">
                   {appDownload.qr.heading}
@@ -185,7 +186,7 @@ export function AppDownload() {
                 <span
                   key={corner}
                   aria-hidden
-                  className={cn("absolute size-6 border-brand-bright", corner)}
+                  className={cn("absolute size-6 border-white", corner)}
                 />
               ))}
 

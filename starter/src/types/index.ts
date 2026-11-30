@@ -22,6 +22,8 @@ export type Step = {
   body?: string;
   /** Bullet points shown under the step body. */
   points?: string[];
+  /** Optional artwork shown in the open panel. */
+  image?: ImageAsset;
 };
 
 export type FaqItem = {

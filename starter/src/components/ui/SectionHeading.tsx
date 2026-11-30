@@ -14,7 +14,7 @@ type SectionHeadingProps = {
   className?: string;
   as?: "h2" | "h3";
   /** `onBrand` for headings sitting on a brand-blue band. */
-  tone?: "theme" | "onBrand";
+  tone?: "theme" | "onBrand" | "onPaper" | "onNight";
 };
 
 export function SectionHeading({
@@ -29,6 +29,9 @@ export function SectionHeading({
   tone = "theme",
 }: SectionHeadingProps) {
   const onBrand = tone === "onBrand";
+  const onPaper = tone === "onPaper";
+  const onNight = tone === "onNight";
+  const fixedTone = onPaper || onNight;
 
   return (
     <div
@@ -42,19 +45,27 @@ export function SectionHeading({
         <span
           className={cn(
             "mb-4 font-display text-xs font-extrabold uppercase tracking-[0.2em]",
-            onBrand ? "text-white" : "text-brand-bright",
+            onBrand || onNight ? "text-white" : "text-brand-bright",
           )}
         >
           {eyebrow}
         </span>
       ) : null}
 
-      <Tag className={cn(Tag === "h2" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl")}>
+      <Tag
+        className={cn(
+          Tag === "h2" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl",
+          onPaper && "text-[#0a1230]",
+          onNight && "text-white",
+        )}
+      >
         {title}
         {highlight ? (
           <>
             {" "}
-            <span className={onBrand ? "text-brand-pale" : "text-brand-bright"}>{highlight}</span>
+            <span className={onBrand ? "text-brand-pale" : fixedTone ? "text-brand" : "text-brand-bright"}>
+              {highlight}
+            </span>
           </>
         ) : null}
       </Tag>
@@ -63,7 +74,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-5 max-w-2xl font-body text-base leading-relaxed",
-            onBrand ? "text-white" : "text-muted",
+            onBrand || onNight ? "text-white/80" : onPaper ? "text-[#4c5470]" : "text-muted",
           )}
         >
           {body}

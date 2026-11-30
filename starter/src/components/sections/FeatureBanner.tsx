@@ -7,6 +7,8 @@ type FeatureBannerProps = {
   banner: FeatureBannerItem;
   /** `slash` lays a translucent brand-blue diagonal across the right side. */
   accent?: "none" | "slash";
+  /** Edge-to-edge: square corners, a touch taller. For a full-bleed band. */
+  flush?: boolean;
   className?: string;
 };
 
@@ -15,11 +17,14 @@ type FeatureBannerProps = {
  * with a headline and one line of copy over a left-hand scrim. It carries its
  * own dark surface, so it reads the same on a brand band or a page surface.
  */
-export function FeatureBanner({ banner, accent = "none", className }: FeatureBannerProps) {
+export function FeatureBanner({ banner, accent = "none", flush = false, className }: FeatureBannerProps) {
   return (
     <figure
       className={cn(
-        "relative isolate m-0 flex min-h-44 items-center overflow-hidden rounded-card bg-scrim sm:min-h-52 lg:min-h-[13rem]",
+        "relative isolate m-0 flex items-center overflow-hidden bg-scrim",
+        flush
+          ? "min-h-52 sm:min-h-64 lg:min-h-[22rem]"
+          : "min-h-44 rounded-card sm:min-h-52 lg:min-h-[13rem]",
         className,
       )}
     >
@@ -40,7 +45,7 @@ export function FeatureBanner({ banner, accent = "none", className }: FeatureBan
         />
       ) : null}
 
-      <figcaption className="px-6 py-8 text-white sm:px-8">
+      <figcaption className={cn("px-6 py-8 text-white sm:px-8", flush && "lg:px-[9.5vw]")}>
         <span className="font-heading block text-2xl leading-tight sm:text-4xl">
           {banner.title}
         </span>

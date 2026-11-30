@@ -58,16 +58,45 @@ export const whatIsHitBoxFeatures: (Feature & { icon: typeof CubeIcon })[] = [
 ];
 
 export const claimSteps: Step[] = [
-  { title: "Receive or purchase", body: "Receive a HitBox collectible." },
-  { title: "Scan", body: "Scan or tap the collectible with a compatible mobile device." },
-  { title: "Claim", body: "Associate the collectible with your HitBox account." },
+  {
+    title: "Receive or purchase",
+    body: "Receive a HitBox collectible.",
+    image: {
+      src: "/home/collectibles/cosmic-ray-robot.jpg",
+      alt: "Iridescent Cosmic Ray-04 retro robot figure floating against a pink backdrop.",
+    },
+  },
+  {
+    title: "Scan",
+    body: "Scan or tap the collectible with a compatible mobile device.",
+    image: {
+      src: "/home/collectibles/znxx-cap.jpg",
+      alt: "Black cap with red stitching, embroidered with the white ZNXX logo and an anime pin on the brim.",
+    },
+  },
+  {
+    title: "Claim",
+    body: "Associate the collectible with your HitBox account.",
+    image: {
+      src: "/home/collectibles/znxx-tee.jpg",
+      alt: "Black tee printed with a red and white anime figure in headphones under the ZNXX logo.",
+    },
+  },
   {
     title: "Save to collection",
     body: "The collectible is automatically added to the appropriate collection.",
+    image: {
+      src: "/home/collectibles/chrome-city-jersey.jpg",
+      alt: "Navy Chrome City 78 jersey with chrome lettering, floating against a mint backdrop.",
+    },
   },
   {
     title: "Unlock the experience",
     body: "Access the exclusive experiences and rewards connected to the collectible.",
+    image: {
+      src: "/merch/hitbox-jersey-mono.jpg",
+      alt: "Black and white mesh jersey with the HitBox Collectibles star logo across the chest.",
+    },
   },
 ];
 
