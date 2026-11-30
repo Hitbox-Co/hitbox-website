@@ -1,0 +1,83 @@
+/*
+ * SpecularButton surface. The WebGL canvas paints the rim light; everything
+ * else is driven by the --sb-* custom properties set inline on the element, so
+ * callers can still add Tailwind utilities (shadow, ring, hover transforms)
+ * without fighting this file. Background and radius deliberately come only from
+ * the variables.
+ */
+.specular-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  margin: 0;
+  color: var(--sb-text-color);
+  border-radius: var(--sb-radius);
+  background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--sb-blur));
+  backdrop-filter: blur(var(--sb-blur));
+  font: inherit;
+  text-align: inherit;
+}
+
+button.specular-button {
+  cursor: pointer;
+}
+
+button.specular-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The canvas extends 24px past the box (PAD in the component) so the glow can
+   spill outside the edge. It never takes pointer events. */
+.specular-button__light {
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.specular-button__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.specular-button--sm {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.8rem;
+}
+
+.specular-button--md {
+  padding: 0.7rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.specular-button--lg {
+  padding: 0.9rem 2rem;
+  font-size: 1.05rem;
+}
+
+/* A content card: no padding of its own, children stacked and stretched. */
+.specular-button--card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.specular-button--card > .specular-button__label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}

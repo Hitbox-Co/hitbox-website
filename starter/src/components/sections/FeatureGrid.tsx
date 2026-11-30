@@ -1,5 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 
+import SpecularButton from "@/components/ui/SpecularButton";
 import type { Feature } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +43,73 @@ export function FeatureGrid({
         const Icon = feature.icon;
         const isFeatured = index === featured;
 
+        const content = (
+          <>
+            {Icon ? (
+              <span
+                className={cn(
+                  "grid place-items-center transition-colors duration-300",
+                  dark || onPaper ? "mb-5 size-6" : "mb-6 size-12 rounded-[10px] ring-1",
+                  onBrand && "bg-white/15 text-white ring-white/30 group-hover/card:bg-white group-hover/card:text-brand",
+                  onPaper && "text-[#0a1230]",
+                  dark && "text-white",
+                  !onBrand &&
+                    !onPaper &&
+                    !dark &&
+                    "bg-brand/15 text-brand-bright ring-brand/30 group-hover/card:bg-brand group-hover/card:text-white",
+                )}
+              >
+                <Icon className={dark || onPaper ? "size-5" : "size-5.5"} />
+              </span>
+            ) : null}
+
+            <h3
+              className={cn(
+                "leading-snug tracking-normal",
+                dark ? "text-xl font-normal sm:text-[22px]" : onPaper ? "text-lg font-normal xl:text-xl" : "text-[13px]",
+              )}
+            >
+              {feature.title}
+            </h3>
+            <p
+              className={cn(
+                "mt-3 font-body text-sm leading-relaxed xl:text-[15px]",
+                onBrand && "text-white",
+                onPaper && "text-[13px] text-[#111827] xl:text-[13px]",
+                dark && "text-white/80 group-hover/card:text-white",
+                !onBrand && !onPaper && !dark && "text-muted",
+              )}
+            >
+              {feature.body}
+            </p>
+          </>
+        );
+
+        // The pale band's cards carry the WebGL specular rim: a highlight
+        // that slides round the border towards the cursor.
+        if (onPaper) {
+          return (
+            <SpecularButton
+              key={feature.title}
+              as="article"
+              size="card"
+              radius={14}
+              tint={isFeatured ? "#ffffff" : "#ebe9fb"}
+              tintOpacity={1}
+              textColor="#0a1230"
+              lineColor="#0057ff"
+              baseColor={isFeatured ? "#5b9bff" : "#d6d3f0"}
+              idleIntensity={isFeatured ? 0.7 : 0.25}
+              className={cn(
+                "group/card p-6 transition-transform duration-300 hover:-translate-y-1.5 sm:p-7",
+                isFeatured && "ring-1 ring-[#5b9bff] shadow-[0_18px_40px_-20px_rgba(0,87,255,0.45)]",
+              )}
+            >
+              {content}
+            </SpecularButton>
+          );
+        }
+
         return (
           <article
             key={feature.title}
@@ -69,43 +137,7 @@ export function FeatureGrid({
                 "bg-ink-soft ring-fg/10 hover:ring-brand-bright/70",
             )}
           >
-            {Icon ? (
-              <span
-                className={cn(
-                  "grid place-items-center transition-colors duration-300",
-                  dark ? "mb-5 size-6" : "mb-6 size-12 rounded-[10px] ring-1",
-                  onBrand && "bg-white/15 text-white ring-white/30 group-hover/card:bg-white group-hover/card:text-brand",
-                  onPaper && "bg-brand/10 text-brand ring-brand/25 group-hover/card:bg-brand group-hover/card:text-white",
-                  dark && "text-white",
-                  !onBrand &&
-                    !onPaper &&
-                    !dark &&
-                    "bg-brand/15 text-brand-bright ring-brand/30 group-hover/card:bg-brand group-hover/card:text-white",
-                )}
-              >
-                <Icon className={dark ? "size-5" : "size-5.5"} />
-              </span>
-            ) : null}
-
-            <h3
-              className={cn(
-                "leading-snug tracking-normal",
-                dark ? "text-xl font-normal sm:text-[22px]" : "text-[13px]",
-              )}
-            >
-              {feature.title}
-            </h3>
-            <p
-              className={cn(
-                "mt-3 font-body text-sm leading-relaxed xl:text-[15px]",
-                onBrand && "text-white",
-                onPaper && "text-[#4c5470]",
-                dark && "text-white/80 group-hover/card:text-white",
-                !onBrand && !onPaper && !dark && "text-muted",
-              )}
-            >
-              {feature.body}
-            </p>
+            {content}
           </article>
         );
       })}
