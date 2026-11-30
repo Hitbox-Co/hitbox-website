@@ -44,6 +44,7 @@
   --font-display: var(--font-lexend-exa), "Lexend Exa", system-ui, sans-serif;
   --font-body: var(--font-lexend), Lexend, system-ui, sans-serif;
   --font-heading: var(--font-orbitron), Orbitron, var(--font-display);
+  --font-card: var(--font-syne), "Syne", var(--font-display);
   --font-brand: var(--font-inter-tight), "Inter Tight", var(--font-display);
 
   --radius-card: 12px;

@@ -1,11 +1,11 @@
 import Image from "next/image";
 
 import { AppDownload } from "@/components/sections/AppDownload";
-import { CampaignRail } from "@/components/sections/CampaignRail";
 import { CollectibleStrip } from "@/components/sections/CollectibleStrip";
 import { FeatureBanner } from "@/components/sections/FeatureBanner";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
+import { ImageStrip } from "@/components/sections/ImageStrip";
 import { StepPanels } from "@/components/sections/StepPanels";
 import { WorldRail } from "@/components/sections/WorldRail";
 import { Button } from "@/components/ui/Button";
@@ -19,14 +19,17 @@ import {
   claimSteps,
   collectBanner,
   collectibleCards,
-  collectibleStrip,
-  createBanner,
   hero,
   whatIsHitBox,
   whatIsHitBoxFeatures,
   whyCollect,
-  whyCreate,
 } from "@/data/home";
+
+/** The campaign key art, plus one world poster, as the full-bleed image strip. */
+const stripImages = [
+  ...campaigns.flatMap((campaign) => (campaign.image ? [campaign.image] : [])),
+  worldCards[0].image,
+];
 
 export default function HomePage() {
   return (
@@ -36,38 +39,42 @@ export default function HomePage() {
       <HeroCarousel slides={heroSlides.slice(0, 1)} />
 
       <WorldRail
-        title="Our worlds"
-        link={{ label: "About HitBox", href: "/about" }}
+        title=""
+        highlight="World"
+        body="Build collectibles around albums, tours, events and product launches — with creative control over every experience."
+        link={{ label: "Start Artist Inquiry", href: "/work-with-hitbox/artist-inquiry" }}
+        secondaryLink={{ label: hero.textLink.label, href: hero.textLink.href }}
         tiles={worldCards}
       />
 
-      {/* ---------------------------------- What is HitBox — brand-blue band */}
-      <Section tone="brand">
-        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <div className="relative aspect-video overflow-hidden rounded-card shadow-[var(--shadow-tile)]">
+      {/* --------------------------------------------------------- What is HitBox */}
+      <Section tone="paper" className="sm:py-24">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card shadow-[0_30px_60px_-30px_rgba(10,18,48,0.5)] lg:aspect-[5/4]">
             <Image
               src={whatIsHitBox.image.src}
               alt={whatIsHitBox.image.alt}
               fill
               sizes="(min-width: 1024px) 40rem, 100vw"
-              className="object-cover object-center"
+              className="object-cover object-[60%_center]"
             />
           </div>
 
           <div>
             <SectionHeading
               eyebrow="Overview"
-              title={whatIsHitBox.heading}
+              title="What is"
+              highlight="HitBox?"
               body={whatIsHitBox.body}
-              tone="onBrand"
+              tone="onPaper"
             />
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Button href="/how-it-works" variant="light">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Button href="/how-it-works" variant="dark">
                 Learn How It Works
               </Button>
 
-              <Button href={hero.textLink.href} variant="onArt" className="group">
+              <Button href={hero.textLink.href} variant="darkOutline" className="group">
                 {hero.textLink.label}
                 <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
               </Button>
@@ -75,67 +82,64 @@ export default function HomePage() {
           </div>
         </div>
 
-        <FeatureGrid features={whatIsHitBoxFeatures} tone="onBrand" className="mt-14" />
+        <FeatureGrid
+          features={whatIsHitBoxFeatures}
+          tone="onPaper"
+          featured={3}
+          className="mt-12 sm:mt-16"
+        />
       </Section>
 
-      {/* ------------------------------------------------------ How it works preview */}
-      <Section bordered tone="raised">
+      {/* ------------------------------------------------------ How it works */}
+      <div className="bg-[#05081c]">
+        <FeatureBanner banner={collectBanner} flush />
+      </div>
+      <Section tone="night" className="sm:py-24">
         <SectionHeading
-          eyebrow="How it works"
           title="How it"
           highlight="works"
           body="Claiming a HitBox collectible only takes a few simple steps."
+          tone="onNight"
         />
 
-        <StepPanels steps={claimSteps} className="mt-12" />
+        <StepPanels steps={claimSteps} tone="light" className="mt-10 sm:mt-12" />
 
         <Button href="/how-it-works" className="mt-10">
           See How It Works
         </Button>
       </Section>
 
+      {/* ----------------------------------------------------------- Key art strip */}
+      <ImageStrip label="Campaigns" images={stripImages} />
+
       {/* ------------------------------------------------------------ Why collect */}
-      <Section tone="brand">
-        <SectionHeading
-          eyebrow="For collectors"
-          title="Why collect with HitBox?"
-          body="HitBox expands the collecting experience by combining physical collectibles with digital experiences that continue long after the collectible has been received."
-          tone="onBrand"
-        />
-        <FeatureGrid features={whyCollect} tone="onBrand" className="mt-12" />
-        <Button href="/for-collectors" variant="onArt" className="mt-10">
-          Explore For Collectors
-        </Button>
-
-        <FeatureBanner banner={collectBanner} className="mt-10" />
+      <Section tone="paper" className="sm:py-24">
+        {/* The design keeps this block to a narrow, centred column. */}
+        <div className="lg:mx-auto lg:max-w-4xl">
+          <SectionHeading
+            title="Why collect"
+            highlight="with HitBox?"
+            breakHighlight
+            body="HitBox expands the collecting experience by combining physical collectibles with digital experiences that continue long after the collectible has been received."
+            tone="onPaper"
+          />
+          <FeatureGrid
+            features={whyCollect}
+            tone="dark"
+            columns={2}
+            className="mt-10 sm:mt-12"
+          />
+          <div className="mt-10 flex justify-center">
+            <Button href="/for-collectors" variant="pale" size="sm">
+              Explore For Collectors
+              <span aria-hidden>↗</span>
+            </Button>
+          </div>
+        </div>
       </Section>
-
-      {/* -------------------------------------------------------- Campaign rail */}
-      <CampaignRail label="Campaigns" cards={campaigns} />
 
       {/* -------------------------------------------------- Collect. Trade. Own. */}
-      <CollectibleStrip
-        title={collectibleStrip.title}
-        body={collectibleStrip.body}
-        link={collectibleStrip.link}
-        cards={collectibleCards}
-      />
-
-      {/* ------------------------------------------------------------- Why create */}
-      <Section tone="raised">
-        <SectionHeading
-          eyebrow="For artists & creators"
-          title="Why create with"
-          highlight="HitBox?"
-          body="HitBox gives artists and creators a platform to connect physical merchandise with digital experiences, allowing every collectible to become part of a larger fan experience."
-        />
-        <FeatureGrid features={whyCreate} className="mt-12" />
-        <Button href="/for-artists" variant="brandOutline" className="mt-10">
-          Explore For Artists & Creators
-        </Button>
-
-        <FeatureBanner banner={createBanner} accent="slash" className="mt-10" />
-      </Section>
+      <CollectibleStrip cards={collectibleCards} />
 
       <AppDownload />
     </div>

@@ -22,6 +22,8 @@ export type Step = {
   body?: string;
   /** Bullet points shown under the step body. */
   points?: string[];
+  /** Optional artwork shown in the open panel. */
+  image?: ImageAsset;
 };
 
 export type FaqItem = {
@@ -84,10 +86,13 @@ export type CampaignCard = {
   status?: string;
 };
 
-/** A tile in the "Collect. Trade. Own." strip. */
+/** A card in the trending-collectibles strip (sample data for the preview). */
 export type CollectibleCard = {
   id: string;
-  label: string;
-  caption: string;
+  name: string;
+  studio: string;
+  price: string;
+  points: string;
+  rarity: string;
   image: ImageAsset;
 };

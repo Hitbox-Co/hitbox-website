@@ -12,7 +12,7 @@ type LogoProps = {
   /** `header` is compact on phones and steps up to `md` at lg. */
   size?: "sm" | "md" | "lg" | "header";
   /** `onDark` pins the lockup to white, for brand surfaces. */
-  tone?: "theme" | "onDark";
+  tone?: "theme" | "onDark" | "onLight";
 };
 
 const markSize = { sm: "h-7", md: "h-9", lg: "h-24", header: "h-7 lg:h-9" } as const;
@@ -46,7 +46,7 @@ export function Logo({
   const content = (
     <span
       className={cn(
-        onDark ? "inline-flex text-white" : "inline-flex text-fg",
+        onDark ? "inline-flex text-white" : tone === "onLight" ? "inline-flex text-[#0a1230]" : "inline-flex text-fg",
         variant === "lockup" ? "flex-col items-center gap-3" : "flex-row items-center gap-2 lg:gap-2.5",
         className,
       )}
@@ -66,7 +66,7 @@ export function Logo({
           <span
             className={cn(
               "font-display font-bold uppercase leading-none",
-              onDark ? "text-white/60" : "text-subtle",
+              onDark ? "text-white/60" : tone === "onLight" ? "text-[#0a1230]/55" : "text-subtle",
               subSize[size],
               variant === "lockup" ? "mt-2" : "mt-1",
             )}

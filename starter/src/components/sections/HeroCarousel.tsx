@@ -33,7 +33,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="relative isolate flex min-h-[600px] w-full flex-col justify-end overflow-hidden bg-scrim sm:min-h-[640px] lg:h-[52.4vw] lg:min-h-[560px] lg:justify-center"
+      className="relative isolate flex min-h-[600px] w-full flex-col justify-end overflow-hidden bg-scrim sm:min-h-[640px] lg:h-[52.4vw] lg:min-h-[560px] lg:justify-end"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -47,7 +47,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
           className={cn(
             // From lg the art starts under the header bar, so its top edge (the
             // HitBox wordmark on the featured slide) is never covered.
-            "absolute inset-x-0 bottom-0 top-0 transition-opacity duration-700 lg:top-12",
+            "absolute inset-x-0 bottom-0 top-0 transition-opacity duration-700",
             i === index ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         >
@@ -92,7 +92,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         Every slide shares one grid cell, so the section is always as tall as
         the tallest slide and paging never resizes the hero.
       */}
-      <Container width="full" className="relative z-10 grid items-end pb-24 pt-40 sm:pb-28 lg:px-[9.5vw] lg:pb-0 lg:pt-20">
+      <Container width="full" className="relative z-10 grid items-end pb-24 pt-40 sm:pb-28 lg:px-[9.5vw] lg:pb-[7vw] lg:pt-20">
         {slides.map((slide, i) => {
           const active = i === index;
           const words = slide.title.split(" ");
@@ -108,7 +108,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               aria-hidden={!active}
               inert={!active}
               className={cn(
-                "col-start-1 row-start-1 max-w-3xl self-end text-white transition-opacity lg:max-w-5xl lg:self-center",
+                "col-start-1 row-start-1 max-w-3xl self-end text-white transition-opacity lg:max-w-4xl lg:self-end",
                 // The incoming slide appears at once and lets its children
                 // animate in; only the outgoing one fades.
                 active ? "opacity-100 duration-0" : "pointer-events-none opacity-0 duration-500",
@@ -132,7 +132,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               </div>
 
               {/* Word by word, each rising from behind the line above it. */}
-              <h1 className="mt-3 text-[1.9rem] leading-[0.95] drop-shadow-[0_6px_30px_rgba(5,10,30,0.6)] sm:text-6xl lg:text-[6.4rem]">
+              <h1 className="mt-3 lg:max-w-[10.6em] text-[1.9rem] leading-[0.95] drop-shadow-[0_6px_30px_rgba(5,10,30,0.6)] sm:text-6xl lg:text-[min(4.6vw,5.2rem)]">
                 {words.map((word, w) => (
                   <Fragment key={`${word}-${w}`}>
                     {/* A real space, so the heading still reads as words to
@@ -156,7 +156,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
               <p
                 className={cn(
-                  "mt-5 max-w-lg font-body text-sm leading-relaxed text-white/80 sm:text-base lg:mt-10 lg:max-w-xl",
+                  "mt-5 max-w-lg font-body text-sm leading-relaxed text-white/80 sm:text-base lg:mt-5 lg:max-w-md lg:text-sm",
                   active && "hero-rise",
                 )}
                 style={active ? { animationDelay: `${bodyDelay}ms` } : undefined}
@@ -168,10 +168,10 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                 className={cn("mt-8 flex flex-wrap gap-4", active && "hero-rise")}
                 style={active ? { animationDelay: `${bodyDelay + 110}ms` } : undefined}
               >
-                <Button href={slide.primary.href} size="lg">
+                <Button href={slide.primary.href} size="md">
                   {slide.primary.label}
                 </Button>
-                <Button href={slide.secondary.href} variant="onArt" size="lg">
+                <Button href={slide.secondary.href} variant="onArt" size="md">
                   {slide.secondary.label}
                 </Button>
               </div>

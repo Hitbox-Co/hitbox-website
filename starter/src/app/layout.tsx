@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, Lexend, Lexend_Exa, Orbitron } from "next/font/google";
+import { Inter_Tight, Lexend, Lexend_Exa, Orbitron, Syne } from "next/font/google";
 
 import { BootScreen } from "@/components/layout/BootScreen";
 import { BottomTabBar } from "@/components/layout/BottomTabBar";
@@ -33,6 +33,14 @@ const interTight = Inter_Tight({
   weight: ["800"],
   style: ["italic"],
   variable: "--font-inter-tight",
+  display: "swap",
+});
+
+/** Collectible card type (name, price, points), as set in the Figma cards. */
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-syne",
   display: "swap",
 });
 
@@ -76,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // The pre-paint script below sets data-theme, which the server does not
       // know about; without this React strips it again on hydration.
       suppressHydrationWarning
-      className={`${lexendExa.variable} ${orbitron.variable} ${lexend.variable} ${interTight.variable}`}
+      className={`${lexendExa.variable} ${orbitron.variable} ${lexend.variable} ${interTight.variable} ${syne.variable}`}
     >
       <body>
         {/* Applied before paint so the first frame is already the right theme. */}

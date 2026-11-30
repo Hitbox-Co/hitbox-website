@@ -12,7 +12,7 @@ type LogoMarkProps = {
    * the light one. `onDark` keeps it white whatever the theme, for the mark
    * sitting on key art, a brand band or the boot splash.
    */
-  tone?: "theme" | "onDark";
+  tone?: "theme" | "onDark" | "onLight";
 };
 
 /**
@@ -41,6 +41,7 @@ export function LogoMark({ className, title, priority = false, tone = "theme" }:
       className={cn(
         "select-none object-contain",
         tone === "theme" && "light:brightness-0",
+        tone === "onLight" && "brightness-0",
         className,
       )}
     />
