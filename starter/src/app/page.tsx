@@ -19,7 +19,6 @@ import {
   claimSteps,
   collectBanner,
   collectibleCards,
-  collectibleStrip,
   hero,
   whatIsHitBox,
   whatIsHitBoxFeatures,
@@ -40,10 +39,10 @@ export default function HomePage() {
       <HeroCarousel slides={heroSlides.slice(0, 1)} />
 
       <WorldRail
-        title="Our"
-        highlight="worlds"
+        title=""
+        highlight="World"
         body="Build collectibles around albums, tours, events and product launches — with creative control over every experience."
-        link={{ label: "About HitBox", href: "/about" }}
+        link={{ label: "Start Artist Inquiry", href: "/work-with-hitbox/artist-inquiry" }}
         secondaryLink={{ label: hero.textLink.label, href: hero.textLink.href }}
         tiles={worldCards}
       />
@@ -115,33 +114,32 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------------ Why collect */}
       <Section tone="paper" className="sm:py-24">
-        <SectionHeading
-          title="Why collect"
-          highlight="with HitBox?"
-          body="HitBox expands the collecting experience by combining physical collectibles with digital experiences that continue long after the collectible has been received."
-          tone="onPaper"
-        />
-        <FeatureGrid
-          features={whyCollect}
-          tone="dark"
-          columns={2}
-          featured={1}
-          className="mt-10 sm:mt-12 lg:mx-auto lg:max-w-4xl"
-        />
-        <div className="mt-10 flex justify-center">
-          <Button href="/for-collectors" variant="darkOutline">
-            Explore For Collectors
-          </Button>
+        {/* The design keeps this block to a narrow, centred column. */}
+        <div className="lg:mx-auto lg:max-w-4xl">
+          <SectionHeading
+            title="Why collect"
+            highlight="with HitBox?"
+            breakHighlight
+            body="HitBox expands the collecting experience by combining physical collectibles with digital experiences that continue long after the collectible has been received."
+            tone="onPaper"
+          />
+          <FeatureGrid
+            features={whyCollect}
+            tone="dark"
+            columns={2}
+            className="mt-10 sm:mt-12"
+          />
+          <div className="mt-10 flex justify-center">
+            <Button href="/for-collectors" variant="pale" size="sm">
+              Explore For Collectors
+              <span aria-hidden>↗</span>
+            </Button>
+          </div>
         </div>
       </Section>
 
       {/* -------------------------------------------------- Collect. Trade. Own. */}
-      <CollectibleStrip
-        title={collectibleStrip.title}
-        body={collectibleStrip.body}
-        link={collectibleStrip.link}
-        cards={collectibleCards}
-      />
+      <CollectibleStrip cards={collectibleCards} />
 
       <AppDownload />
     </div>

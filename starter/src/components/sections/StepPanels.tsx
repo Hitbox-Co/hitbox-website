@@ -29,6 +29,7 @@ type StepPanelsProps = {
  * open state. Height on mobile uses the `grid-template-rows: 0fr → 1fr` trick,
  * which animates a collapse without hardcoding a max-height.
  *
+ * On desktop a panel opens on hover (and on tap or focus elsewhere).
  * Exactly one panel is open at a time, so each header is a disclosure button
  * whose `aria-expanded` stays truthful at both breakpoints.
  */
@@ -48,6 +49,14 @@ export function StepPanels({ steps, className, defaultOpen = 0, tone = "theme" }
         return (
           <div
             key={step.title}
+            // Desktop reveals on hover. Touch and keyboard still use the
+            // button (tap / focus / Enter), and the stacked accordion below lg
+            // stays click-only so a passing cursor never reflows the page.
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && window.matchMedia("(min-width: 1024px)").matches) {
+                setOpen(index);
+              }
+            }}
             className={cn(
               "relative flex flex-col overflow-hidden rounded-card ring-1",
               "transition-[flex-grow,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
@@ -71,6 +80,7 @@ export function StepPanels({ steps, className, defaultOpen = 0, tone = "theme" }
               aria-expanded={active}
               aria-controls={panelId}
               onClick={() => setOpen(index)}
+              onFocus={() => setOpen(index)}
               className={cn(
                 "relative z-10 flex w-full cursor-pointer items-center gap-4 p-5 text-left",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-bright",
@@ -124,7 +134,7 @@ export function StepPanels({ steps, className, defaultOpen = 0, tone = "theme" }
                     {number}
                   </span>
 
-                  <h3 className="font-heading mt-3 hidden text-xl normal-case lg:mt-5 lg:block lg:text-[2rem]">{step.title}</h3>
+                  <h3 className="font-heading mt-3 hidden text-xl normal-case lg:mt-5 lg:block lg:text-[1.6rem] xl:text-[2rem]">{step.title}</h3>
 
                   {step.body ? (
                     <p className={cn("max-w-md font-body text-base leading-relaxed lg:mt-4 lg:text-lg", light ? "text-[#0a1230]/75" : "text-fg/85")}>

@@ -13,6 +13,8 @@ type SectionHeadingProps = {
   align?: "left" | "center";
   className?: string;
   as?: "h2" | "h3";
+  /** Puts the highlight on its own line. */
+  breakHighlight?: boolean;
   /** `onBrand` for headings sitting on a brand-blue band. */
   tone?: "theme" | "onBrand" | "onPaper" | "onNight";
 };
@@ -26,6 +28,7 @@ export function SectionHeading({
   align = "left",
   className,
   as: Tag = "h2",
+  breakHighlight = false,
   tone = "theme",
 }: SectionHeadingProps) {
   const onBrand = tone === "onBrand";
@@ -54,7 +57,11 @@ export function SectionHeading({
 
       <Tag
         className={cn(
-          Tag === "h2" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl",
+          Tag === "h2"
+            ? fixedTone
+              ? "text-3xl sm:text-4xl lg:text-[2.6rem]"
+              : "text-3xl sm:text-5xl"
+            : "text-2xl sm:text-3xl",
           onPaper && "text-[#0a1230]",
           onNight && "text-white",
         )}
@@ -62,7 +69,7 @@ export function SectionHeading({
         {title}
         {highlight ? (
           <>
-            {" "}
+            {breakHighlight ? <br /> : " "}
             <span className={onBrand ? "text-brand-pale" : fixedTone ? "text-brand" : "text-brand-bright"}>
               {highlight}
             </span>

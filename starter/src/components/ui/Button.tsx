@@ -10,11 +10,17 @@ export type ButtonVariant =
   | "onArt"
   | "light"
   | "dark"
+  | "pale"
   | "darkOutline"
   | "ghost";
 export type ButtonSize = "xs" | "sm" | "md" | "lg";
-/** `slant` is the parallelogram house style and the default; `square` is the opt-out. */
-export type ButtonShape = "square" | "slant";
+/**
+ * `organic` is the default, taken from the Figma buttons: four different corner
+ * radii (top-left, top-right, bottom-right, bottom-left), so the pill reads as
+ * hand-drawn rather than a perfect capsule. `slant` is the older parallelogram;
+ * `square` is the plain opt-out.
+ */
+export type ButtonShape = "square" | "slant" | "organic";
 
 const base =
   "inline-flex items-center justify-center gap-2 font-display font-semibold uppercase tracking-normal transition-all duration-200 disabled:pointer-events-none disabled:opacity-45";
@@ -35,6 +41,8 @@ const variants: Record<ButtonVariant, string> = {
     "border-2 border-white/70 text-white hover:border-white hover:bg-white hover:text-navy-deep active:translate-y-px",
   light: "bg-white text-navy-deep hover:bg-brand-pale active:translate-y-px",
   // Solid navy and navy outline, for buttons on the fixed pale band.
+  // Pale blue fill with blue type, the quiet partner to a primary button.
+  pale: "bg-[#d9e4ff] text-brand hover:bg-brand hover:text-white active:translate-y-px",
   dark: "bg-[#0a1230] text-white hover:bg-brand active:translate-y-px",
   darkOutline:
     "border-2 border-[#0a1230]/70 text-[#0a1230] hover:bg-[#0a1230] hover:text-white active:translate-y-px",
@@ -52,6 +60,18 @@ const sizes: Record<ButtonSize, string> = {
 const shapes: Record<ButtonShape, string> = {
   square: "rounded-[4px]",
   slant: "rounded-none -skew-x-12",
+  organic: "",
+};
+
+/**
+ * Figma measures the lg button (51.79px tall) at 29.27 / 18.01 / 31.52 / 22.52px.
+ * The smaller sizes scale those radii with their height.
+ */
+const organicRadii: Record<ButtonSize, string> = {
+  xs: "rounded-[16px_10px_17px_12px]",
+  sm: "rounded-[20px_13px_22px_16px]",
+  md: "rounded-[25px_15px_27px_19px]",
+  lg: "rounded-[29.27px_18.01px_31.52px_22.52px]",
 };
 
 type CommonProps = {
@@ -70,12 +90,19 @@ export function Button(props: AsLink | AsButton) {
     children,
     variant = "primary",
     size = "md",
-    shape = "slant",
+    shape = "organic",
     className,
     ...rest
   } = props as AsButton & { href?: string };
 
-  const classes = cn(base, variants[variant], sizes[size], shapes[shape], className);
+  const classes = cn(
+    base,
+    variants[variant],
+    sizes[size],
+    shapes[shape],
+    shape === "organic" && organicRadii[size],
+    className,
+  );
 
   // The box is skewed, so the label is counter-skewed to stay upright.
   const label =

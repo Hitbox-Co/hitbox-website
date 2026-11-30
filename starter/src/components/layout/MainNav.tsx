@@ -6,14 +6,14 @@ import { usePathname } from "next/navigation";
 import { primaryNav } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
-/** Desktop navigation, centred in the header bar. Every link carries a
- *  short rule beneath it; the current page is picked out in brand blue. */
+/** Desktop navigation, centred in the white header pill. The current page is
+ *  picked out in violet. */
 export function MainNav() {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Primary">
-      <ul className="flex items-center justify-center gap-1 xl:gap-3">
+      <ul className="flex items-center justify-center gap-0 xl:gap-2">
         {primaryNav.map((item) => {
           const active =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -24,17 +24,11 @@ export function MainNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative block px-2.5 py-3 font-display text-[11px] font-normal uppercase tracking-[0.04em] transition-colors xl:text-xs",
-                  active ? "text-brand-bright light:text-brand" : "text-fg/75 hover:text-fg",
+                  "relative block whitespace-nowrap px-1 py-3 xl:px-2 font-display text-[10px] xl:text-[11px] font-medium uppercase tracking-[0.04em] transition-colors xl:text-xs",
+                  active ? "text-[#6a3fe0]" : "text-[#0a1230] hover:text-[#6a3fe0]",
                 )}
               >
                 {item.label}
-                <span
-                  className={cn(
-                    "absolute inset-x-2 bottom-1 h-0.5 transition-colors duration-200",
-                    active ? "bg-brand-bright light:bg-fg" : "bg-fg/70",
-                  )}
-                />
               </Link>
             </li>
           );

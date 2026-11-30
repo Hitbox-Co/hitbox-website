@@ -31,9 +31,9 @@ export function WorldRail({ title, highlight, body, link, secondaryLink, tiles, 
   return (
     <section className={cn("bg-white py-14 text-[#0a1230] sm:py-20 lg:py-24", className)}>
       <Container width="default">
-        <h2 className="text-4xl uppercase leading-none sm:text-5xl">
+        <h2 className="text-3xl uppercase leading-none sm:text-4xl lg:text-[2.6rem]">
           {title}
-          {highlight ? <span className="text-brand"> {highlight}</span> : null}
+          {highlight ? <span className="text-brand">{title ? " " : ""}{highlight}</span> : null}
         </h2>
         {body ? (
           <p className="mt-4 max-w-md font-body text-sm leading-relaxed text-[#4c5470] sm:text-base">
@@ -84,7 +84,7 @@ export function WorldRail({ title, highlight, body, link, secondaryLink, tiles, 
       <Container width="default" className="mt-8 flex flex-wrap gap-4">
         <Button href={link.href}>{link.label}</Button>
         {secondaryLink ? (
-          <Button href={secondaryLink.href} variant="darkOutline" className="group">
+          <Button href={secondaryLink.href} variant="pale" className="group">
             {secondaryLink.label}
             <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
           </Button>

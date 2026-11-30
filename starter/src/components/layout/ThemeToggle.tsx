@@ -19,7 +19,7 @@ export const THEME_STORAGE_KEY = "hitbox:theme";
  * script in the root layout, so this component only mirrors what is already
  * on the page — never fighting it on hydration.
  */
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({ className, tone = "theme" }: { className?: string; tone?: "theme" | "onLight" }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -65,14 +65,19 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
       className={cn(
-        // Phones: a round icon button, app-style. Desktop: matches the nav's
-        // brand-outline buttons — 2px blue border, sharp parallelogram.
-        "grid size-9 shrink-0 place-items-center rounded-full border border-line-strong bg-fg/5 text-fg transition-colors hover:bg-brand hover:text-white",
-        "lg:h-7 lg:w-8 lg:-skew-x-12 lg:rounded-none lg:border-2 lg:border-brand lg:bg-transparent",
+        tone === "onLight"
+          ? // Inside the white header pill: a quiet round icon button.
+            "grid size-9 shrink-0 place-items-center rounded-full border border-[#0a1230]/15 text-[#0a1230] transition-colors hover:bg-[#0a1230] hover:text-white"
+          : cn(
+              // Phones: a round icon button, app-style. Desktop: matches the nav's
+              // brand-outline buttons — 2px blue border, sharp parallelogram.
+              "grid size-9 shrink-0 place-items-center rounded-full border border-line-strong bg-fg/5 text-fg transition-colors hover:bg-brand hover:text-white",
+              "lg:h-7 lg:w-8 lg:-skew-x-12 lg:rounded-none lg:border-2 lg:border-brand lg:bg-transparent",
+            ),
         className,
       )}
     >
-      <Icon className="size-4 lg:skew-x-12" />
+      <Icon className={cn("size-4", tone === "theme" && "lg:skew-x-12")} />
     </button>
   );
 }
